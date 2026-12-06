@@ -1,0 +1,154 @@
+name: HW06 CI Baseline Regression (37 Verified Cases)
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo_single_fail:
+        description: 'Controlled single-fail demo (pre-seed 1 BIGBUY usage row for user 901 -> FR09-002 fails)'
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches:
+      - main
+      - 'ci-demo/**'
+    paths:
+      - '.github/workflows/hw06-ci-baseline-newman.yml'
+      - 'tests/ci-demo/**'
+  pull_request:
+    paths:
+      - '.github/workflows/hw06-ci-baseline-newman.yml'
+      - 'tests/ci-demo/**'
+
+permissions:
+  contents: read
+
+jobs:
+  ci-baseline-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout student test project
+        uses: actions/checkout@v4
+
+      - name: Checkout EShop SUT (upstream ttbhanh/eshop-sut)
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          path: _sut/eshop-sut
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install SUT backend dependencies
+        working-directory: _sut/eshop-sut/backend
+        run: npm ci
+
+      - name: Validate CI Baseline Regression collection (37 cases)
+        run: node tests/ci-demo/validate-baseline.cjs
+
+      - name: Prepare isolated SUT runtime copy and clean database
+        shell: bash
+        run: |
+          runtime_dir="$RUNNER_TEMP/sut-baseline-runtime"
+          rm -rf "$runtime_dir"
+          mkdir -p "$runtime_dir"
+          cp _sut/eshop-sut/backend/package.json "$runtime_dir/"
+          cp _sut/eshop-sut/backend/server.js "$runtime_dir/"
+          cp _sut/eshop-sut/backend/database.js "$runtime_dir/"
+          ln -s "$GITHUB_WORKSPACE/_sut/eshop-sut/backend/node_modules" "$runtime_dir/node_modules"
+          test ! -e "$runtime_dir/database.sqlite"
+          echo "SUT_RUNTIME_DIR=$runtime_dir" >> "$GITHUB_ENV"
+
+      - name: Start isolated SUT backend and wait for readiness
+        shell: bash
+        working-directory: ${{ env.SUT_RUNTIME_DIR }}
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/baseline-backend.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/baseline-backend.pid"
+          ready=0
+          for attempt in $(seq 1 30); do
+            if grep -F 'Database initialized and seeded (Phase 2).' "$RUNNER_TEMP/baseline-backend.log" >/dev/null 2>&1 && \
+               grep -F 'Server is running on http://localhost:3000' "$RUNNER_TEMP/baseline-backend.log" >/dev/null 2>&1 && \
+               curl --fail --silent http://127.0.0.1:3000/api/products >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/baseline-backend.log"
+          test "$ready" -eq 1
+          test -f "$SUT_RUNTIME_DIR/database.sqlite"
+
+      - name: Apply controlled single-fail demo precondition if enabled
+        shell: bash
+        run: |
+          config_flag=$(node -e "const c=JSON.parse(require('fs').readFileSync('tests/ci-demo/demo-config.json','utf8')); console.log(Boolean(c.demoSingleFail));")
+          dispatch_flag="${{ inputs.demo_single_fail || 'false' }}"
+          if [ "$dispatch_flag" = "true" ] || [ "$config_flag" = "true" ]; then
+            echo "Running controlled single-fail demo mode (pre-seeding 1 BIGBUY usage row for user 901)"
+            node tests/ci-demo/apply-demo-precondition.cjs "$SUT_RUNTIME_DIR/database.sqlite" "_sut/eshop-sut/backend/node_modules"
+          else
+            echo "Running standard All-PASS Baseline mode (default clean seed DB)"
+          fi
+
+      - name: Prepare ephemeral baseline Newman environment
+        run: |
+          node tests/ci-demo/prepare-baseline-env.cjs \
+            tests/ci-demo/CI_Baseline_Regression.postman_environment.json \
+            _sut/eshop-sut/backend/server.js \
+            _sut/eshop-sut/backend/node_modules \
+            "$RUNNER_TEMP/baseline-ci-environment.json" \
+            http://localhost:3000
+
+      - name: Install Newman and htmlextra reporter in runner temp
+        run: |
+          mkdir -p "$RUNNER_TEMP/newman-tools"
+          npm install --prefix "$RUNNER_TEMP/newman-tools" --no-save newman@6 newman-reporter-htmlextra
+
+      - name: Run CI Baseline Regression collection (37 cases)
+        id: newman
+        continue-on-error: true
+        run: |
+          mkdir -p ci-baseline-results
+          "$RUNNER_TEMP/newman-tools/node_modules/.bin/newman" run \
+            tests/ci-demo/CI_Baseline_Regression.postman_collection.json \
+            --environment "$RUNNER_TEMP/baseline-ci-environment.json" \
+            --reporters cli,json,htmlextra \
+            --reporter-json-export ci-baseline-results/Baseline_Newman_Report.json \
+            --reporter-htmlextra-export ci-baseline-results/Baseline_Newman_Report.html
+
+      - name: Stop isolated SUT backend
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/baseline-backend.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/baseline-backend.pid")" || true
+          fi
+
+      - name: Redact ephemeral JWTs from reports
+        if: always()
+        run: node tests/fr15/redact-reports.cjs ci-baseline-results "$RUNNER_TEMP/baseline-ci-environment.json"
+
+      - name: Upload CI Baseline Newman report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-baseline-newman-results-${{ github.run_id }}
+          path: ci-baseline-results/
+          if-no-files-found: warn
+
+      - name: Upload isolated backend startup log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-baseline-backend-startup-${{ github.run_id }}
+          path: ${{ runner.temp }}/baseline-backend.log
+          if-no-files-found: warn
+
+      - name: Preserve Newman exit code
+        if: always() && steps.newman.outcome == 'failure'
+        run: exit 1

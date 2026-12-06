@@ -1,0 +1,4 @@
+{
+  "demoSingleFail": false,
+  "description": "Default false for All-PASS CI Baseline run (37/37 PASS). Set demoSingleFail=true on demo branch or via workflow_dispatch input to pre-seed 1 BIGBUY usage row for user 901 in the isolated runtime DB, triggering a controlled single failure on FR09-002 while keeping all 36 remaining cases PASS."
+}

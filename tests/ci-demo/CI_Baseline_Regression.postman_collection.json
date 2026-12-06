@@ -1,0 +1,2084 @@
+{
+  "info": {
+    "_postman_id": "23120325-hw06-ci-baseline-regression",
+    "name": "HW06 CI Baseline Regression (37 Verified PASS Cases)",
+    "description": "Subset of 37 verbatim test cases from FR01_Register (14), FR09_Apply_Coupon (13), and FR15_Product_CRUD (10) that passed on unmodified ttbhanh/eshop-sut default seed. Full audited suites remain unchanged in their respective collections.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "FR-01 Register (14 verified PASS cases)",
+      "item": [
+        {
+          "name": "REG-001 | Valid registration; password confirmation matches",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.001@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; all fields valid\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-001; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-008 | Password contains allowed special character $",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.008@example.com\",\n  \"password\": \"Abcdef1$\",\n  \"confirmPassword\": \"Abcdef1$\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-008; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-009 | Password contains allowed special character !",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.009@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-009; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-010 | Password contains allowed special character %",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.010@example.com\",\n  \"password\": \"Abcdef1%\",\n  \"confirmPassword\": \"Abcdef1%\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-010; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-011 | Password contains allowed special character *",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.011@example.com\",\n  \"password\": \"Abcdef1*\",\n  \"confirmPassword\": \"Abcdef1*\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-011; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-012 | Password contains allowed special character ?",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.012@example.com\",\n  \"password\": \"Abcdef1?\",\n  \"confirmPassword\": \"Abcdef1?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-012; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-013 | Password contains allowed special character &",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.013@example.com\",\n  \"password\": \"Abcdef1&\",\n  \"confirmPassword\": \"Abcdef1&\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-013; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-016 | Password length is exactly 8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.016@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Boundary Value Analysis\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-016; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-017 | Password length is 9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.017@example.com\",\n  \"password\": \"Abcdef1!x\",\n  \"confirmPassword\": \"Abcdef1!x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Boundary Value Analysis\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-017; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-032 | SQL-like string in password is treated as input data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.032@example.com\",\n  \"password\": \"Abcde1' OR '1'='1!\",\n  \"confirmPassword\": \"Abcde1' OR '1'='1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Unique email; password meets length and character classes\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-032; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-033 | Name includes apostrophe; verify literal handling",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van O'Neil\",\n  \"email\": \"hw06.23120325.033@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Unique email\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-033; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-035 | Check response does not contain password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.035@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Unique email\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-035; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });",
+                  "pm.test(\"Response does not expose password\", function () { pm.expect(pm.response.text()).to.not.include(\"Abcdef1!\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-036 | User absent before request; present after valid registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.036@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: State Transition Testing\nPreconditions: Unique email; compare database before and after\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-036; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REG-039 | Password contains allowed special character @",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.039@example.com\",\n  \"password\": \"Abcdef1@\",\n  \"confirmPassword\": \"Abcdef1@\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: Self-added\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-039; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR-09 Apply Coupon (13 verified PASS cases)",
+      "item": [
+        {
+          "name": "FR09-002 - Apply a fixed-discount coupon above its minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"BIGBUY\",\"total_amount\":500001,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-002\n\n**Objective:** Apply a fixed-discount coupon above its minimum\n\n**Preconditions:** Isolated test fixture: coupon BIGBUY exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=50000 and final_amount=450001; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; fixed formula\n\n**Source Code Reference:** server.js lines 379–406; database.js lines 108–108"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-002: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(50000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(450001);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-004 - Verify coupon eligibility below VIP100 usage limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"VIP100\",\"total_amount\":400000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-004\n\n**Objective:** Verify coupon eligibility below VIP100 usage limit\n\n**Preconditions:** Isolated test fixture: coupon VIP100 exists and is active/unexpired; coupon_usage contains 1 row(s) for this coupon_id and user_id=901; max_uses_per_user=2. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=100000 and final_amount=300000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; usage_count < max_uses_per_user\n\n**Source Code Reference:** server.js lines 386–412; database.js line 109"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-004: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(100000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(300000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-006 - Boundary: total one unit below SAVE10 minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":299999,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-006\n\n**Objective:** Boundary: total one unit below SAVE10 minimum\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: total must be >= minimum\n\n**Source Code Reference:** server.js lines 379, 434–437; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-006: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-007 - Reject a code absent from the coupon store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"NO-SUCH-CODE\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-007\n\n**Objective:** Reject a code absent from the coupon store\n\n**Preconditions:** No coupon row has code NO-SUCH-CODE; other conditions supplied as valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1: code exists and is active\n\n**Source Code Reference:** server.js lines 369–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-007: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-009 - Reject an expired coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"EXPIRED\",\"total_amount\":100001,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-009\n\n**Objective:** Reject an expired coupon\n\n**Preconditions:** Seed coupon EXPIRED is active but expired (2020-01-01); total exceeds its 100000 minimum; usage below limit.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C2: current date before expired_at\n\n**Source Code Reference:** server.js lines 379–384; database.js line 110"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-009: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-010 - Missing code field",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-010\n\n**Objective:** Missing code field\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Coupon must not be applied under C1 because no existing active code is supplied. Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code; exact missing-field response unspecified\n\n**Source Code Reference:** server.js lines 364–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-010: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-011 - Null code value",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":null,\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-011\n\n**Objective:** Null code value\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Coupon must not be applied under C1 because null does not identify an existing active code. Exact error contract Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code; null/type rule not explicit\n\n**Source Code Reference:** server.js lines 364–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-011: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-012 - Empty code string",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-012\n\n**Objective:** Empty code string\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code\n\n**Source Code Reference:** server.js lines 366–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-012: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-014 - Empty JSON object omits all request fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-014\n\n**Objective:** Empty JSON object omits all request fields\n\n**Preconditions:** No fields supplied.\n\n**Expected Result:** Coupon must not be applied because C1 and C3 cannot be satisfied without code and total. Error body/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 and C3; API reference request fields at lines 156–162\n\n**Source Code Reference:** server.js lines 364–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-014: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-015 - Missing total_amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-015\n\n**Objective:** Missing total_amount\n\n**Preconditions:** SAVE10 exists, active and unexpired; user use count below limit.\n\n**Expected Result:** Coupon must not be applied because C3 cannot be established without total_amount. Missing-field response/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3; explicit missing-field response rule Unspecified\n\n**Source Code Reference:** server.js lines 364, 379, 434–437"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-015: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-018 - Zero total is below coupon minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":0,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-018\n\n**Objective:** Zero total is below coupon minimum\n\n**Preconditions:** SAVE10 minimum is 300000; other coupon conditions valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: 0 < 300000\n\n**Source Code Reference:** README.md line 118; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-018: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-019 - Negative total is below coupon minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":-1,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-019\n\n**Objective:** Negative total is below coupon minimum\n\n**Preconditions:** SAVE10 minimum is 300000; other coupon conditions valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: -1 < 300000; no additional negative-value rule assumed\n\n**Source Code Reference:** README.md line 118; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-019: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR09-039 - SQL injection-shaped coupon code cannot bypass code lookup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10' OR '1'='1\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-039\n\n**Objective:** SQL injection-shaped coupon code cannot bypass code lookup\n\n**Preconditions:** No coupon exists with the exact payload as its code; ordinary coupon conditions otherwise valid.\n\n**Expected Result:** Coupon must not be applied because no matching active coupon code exists. Assert SQL syntax is treated literally and cannot alter lookup predicates/select another coupon. Error body/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1; SEC-05 (README.md lines 417–423)\n\n**Source Code Reference:** server.js lines 369–376 uses a parameterized lookup"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-039: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR-15 Product Creation (10 verified PASS cases)",
+      "item": [
+        {
+          "name": "FR15-001 — Create a product using valid values and verify it through GET detail.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-001-standard\",\"price\":1201,\"description\":\"description-1\",\"imageUrl\":\"https://example.test/fr15/1.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-001-standard\"; const expectedFields={\"name\":\"FR15-001-standard\",\"price\":1201,\"description\":\"description-1\",\"imageUrl\":\"https://example.test/fr15/1.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-002 — Accept a one-character product name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Z\",\"price\":1202,\"description\":\"description-2\",\"imageUrl\":\"https://example.test/fr15/2.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"Z\"; const expectedFields={\"name\":\"Z\",\"price\":1202,\"description\":\"description-2\",\"imageUrl\":\"https://example.test/fr15/2.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-003 — Accept a product name of 254 characters.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\",\"price\":1203,\"description\":\"description-3\",\"imageUrl\":\"https://example.test/fr15/3.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\"; const expectedFields={\"name\":\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\",\"price\":1203,\"description\":\"description-3\",\"imageUrl\":\"https://example.test/fr15/3.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-004 — Accept a product name at the 255-character maximum.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\",\"price\":1204,\"description\":\"description-4\",\"imageUrl\":\"https://example.test/fr15/4.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\"; const expectedFields={\"name\":\"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\",\"price\":1204,\"description\":\"description-4\",\"imageUrl\":\"https://example.test/fr15/4.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-013 — Accept a small positive numeric price.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-013-small-positive\",\"price\":0.01,\"description\":\"description-13\",\"imageUrl\":\"https://example.test/fr15/13.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-013-small-positive\"; const expectedFields={\"name\":\"FR15-013-small-positive\",\"price\":0.01,\"description\":\"description-13\",\"imageUrl\":\"https://example.test/fr15/13.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-014 — Accept the smallest positive integer price example.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-014-price-one\",\"price\":1,\"description\":\"description-14\",\"imageUrl\":\"https://example.test/fr15/14.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-014-price-one\"; const expectedFields={\"name\":\"FR15-014-price-one\",\"price\":1,\"description\":\"description-14\",\"imageUrl\":\"https://example.test/fr15/14.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-018 — Create a product using another existing seeded category.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-018-category-2\",\"price\":1218,\"description\":\"description-18\",\"imageUrl\":\"https://example.test/fr15/18.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-018-category-2\"; const expectedFields={\"name\":\"FR15-018-category-2\",\"price\":1218,\"description\":\"description-18\",\"imageUrl\":\"https://example.test/fr15/18.png\",\"category_id\":2}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-037 — Store a SQL-like product name as literal data without changing query structure.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-037'); DROP TABLE products;--\",\"price\":1237,\"description\":\"description-37\",\"imageUrl\":\"https://example.test/fr15/37.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-037'); DROP TABLE products;--\"; const expectedFields={\"name\":\"FR15-037'); DROP TABLE products;--\",\"price\":1237,\"description\":\"description-37\",\"imageUrl\":\"https://example.test/fr15/37.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-038 — Create a product with Unicode and emoji in the name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-038-café-東京-📦\",\"price\":1238,\"description\":\"description-38\",\"imageUrl\":\"https://example.test/fr15/38.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-038-café-東京-📦\"; const expectedFields={\"name\":\"FR15-038-café-東京-📦\",\"price\":1238,\"description\":\"description-38\",\"imageUrl\":\"https://example.test/fr15/38.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-039 — Store HTML-like markup as product-name data; frontend rendering safety remains out of scope.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"<script>qa()</script>\",\"price\":1239,\"description\":\"description-39\",\"imageUrl\":\"https://example.test/fr15/39.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"<script>qa()</script>\"; const expectedFields={\"name\":\"<script>qa()</script>\",\"price\":1239,\"description\":\"description-39\",\"imageUrl\":\"https://example.test/fr15/39.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

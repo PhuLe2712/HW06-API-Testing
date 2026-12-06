@@ -1,0 +1,133 @@
+name: HW06 FR-15 Full Audited Suite (40 Cases)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hw06-fr15-newman.yml'
+      - 'tests/fr15/**'
+  pull_request:
+    paths:
+      - '.github/workflows/hw06-fr15-newman.yml'
+      - 'tests/fr15/**'
+
+permissions:
+  contents: read
+
+jobs:
+  fr15-full-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout student test project
+        uses: actions/checkout@v4
+
+      - name: Checkout EShop SUT (upstream ttbhanh/eshop-sut)
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          path: _sut/eshop-sut
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install SUT backend dependencies
+        working-directory: _sut/eshop-sut/backend
+        run: npm ci
+
+      - name: Validate FR-15 Postman collection (40 cases)
+        run: node tests/fr15/validate-collection.cjs
+
+      - name: Prepare isolated SUT runtime copy and clean database
+        shell: bash
+        run: |
+          runtime_dir="$RUNNER_TEMP/sut-fr15-runtime"
+          rm -rf "$runtime_dir"
+          mkdir -p "$runtime_dir"
+          cp _sut/eshop-sut/backend/package.json "$runtime_dir/"
+          cp _sut/eshop-sut/backend/server.js "$runtime_dir/"
+          cp _sut/eshop-sut/backend/database.js "$runtime_dir/"
+          ln -s "$GITHUB_WORKSPACE/_sut/eshop-sut/backend/node_modules" "$runtime_dir/node_modules"
+          test ! -e "$runtime_dir/database.sqlite"
+          echo "SUT_RUNTIME_DIR=$runtime_dir" >> "$GITHUB_ENV"
+
+      - name: Start isolated SUT backend and wait for readiness
+        shell: bash
+        working-directory: ${{ env.SUT_RUNTIME_DIR }}
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/fr15-backend.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/fr15-backend.pid"
+          ready=0
+          for attempt in $(seq 1 30); do
+            if grep -F 'Database initialized and seeded (Phase 2).' "$RUNNER_TEMP/fr15-backend.log" >/dev/null 2>&1 && \
+               grep -F 'Server is running on http://localhost:3000' "$RUNNER_TEMP/fr15-backend.log" >/dev/null 2>&1 && \
+               curl --fail --silent http://127.0.0.1:3000/api/products >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/fr15-backend.log"
+          test "$ready" -eq 1
+          test -f "$SUT_RUNTIME_DIR/database.sqlite"
+
+      - name: Prepare ephemeral Newman environment
+        run: |
+          node tests/fr15/prepare-environment.cjs \
+            tests/fr15/FR15_Product_CRUD.postman_environment.json \
+            _sut/eshop-sut/backend/server.js \
+            _sut/eshop-sut/backend/node_modules \
+            "$RUNNER_TEMP/fr15-ci-environment.json" \
+            http://localhost:3000
+
+      - name: Install Newman and htmlextra reporter in runner temp
+        run: |
+          mkdir -p "$RUNNER_TEMP/newman-tools"
+          npm install --prefix "$RUNNER_TEMP/newman-tools" --no-save newman@6 newman-reporter-htmlextra
+
+      - name: Run FR-15 full collection (40 cases)
+        id: newman
+        continue-on-error: true
+        run: |
+          mkdir -p ci-results
+          "$RUNNER_TEMP/newman-tools/node_modules/.bin/newman" run \
+            tests/fr15/FR15_Product_CRUD.postman_collection.json \
+            --environment "$RUNNER_TEMP/fr15-ci-environment.json" \
+            --reporters cli,json,htmlextra \
+            --reporter-json-export ci-results/FR15_Newman_Report.json \
+            --reporter-htmlextra-export ci-results/FR15_Newman_Report.html
+
+      - name: Stop isolated SUT backend
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/fr15-backend.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/fr15-backend.pid")" || true
+          fi
+
+      - name: Redact ephemeral JWTs from reports
+        if: always()
+        run: node tests/fr15/redact-reports.cjs ci-results "$RUNNER_TEMP/fr15-ci-environment.json"
+
+      - name: Upload FR-15 Newman report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr15-full-newman-results-${{ github.run_id }}
+          path: ci-results/
+          if-no-files-found: warn
+
+      - name: Upload isolated backend startup log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr15-backend-startup-${{ github.run_id }}
+          path: ${{ runner.temp }}/fr15-backend.log
+          if-no-files-found: warn
+
+      - name: Preserve Newman exit code
+        if: always() && steps.newman.outcome == 'failure'
+        run: exit 1
