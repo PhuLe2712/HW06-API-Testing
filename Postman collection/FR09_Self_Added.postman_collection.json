@@ -1,0 +1,359 @@
+{
+  "_": {
+    "postman_id": "b81afc40-3f09-4af4-a337-ef0909000099"
+  },
+  "item": [
+    {
+      "id": "660ce39b-7592-4ff3-bb64-b38aacd690e0",
+      "name": "FR09-SA-001 | Usage isolation across users (901=1/1, 902=0/1)",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "apply-coupon"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "{{student_id}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_902}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":902}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "c7af2390-795c-4971-815a-9ff4bf616907",
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"FR09-SA-001: user 902 is eligible despite user 901 reaching limit\", function () {",
+              "  pm.expect(j.success).to.eql(true);",
+              "  pm.expect(j.discount_amount).to.eql(50000);",
+              "  pm.expect(j.final_amount).to.eql(450000);",
+              "});"
+            ],
+            "_lastExecutionId": "1edad51d-02c0-49ed-b622-bb77080d84b1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "370fd18a-2655-4e0c-aeac-baa0839fb75b",
+      "name": "FR09-SA-002 | Authenticated principal 902 (0/1) vs body user_id=901 (1/1)",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "apply-coupon"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "{{student_id}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_902}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":901}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "a9767a78-61c0-4296-bbd8-40a06be79c92",
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"FR09-SA-002: C4/C5 must use JWT principal 902 (0/1), ignoring body user_id=901\", function () {",
+              "  pm.expect(j.success).to.eql(true);",
+              "  pm.expect(j.discount_amount).to.eql(50000);",
+              "  pm.expect(j.final_amount).to.eql(450000);",
+              "});"
+            ],
+            "_lastExecutionId": "6367edd7-ecac-4b3a-be09-bb9ed739b2e6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fd0cac5c-6758-4dcb-9eaf-bc19a48dc219",
+      "name": "FR09-SA-003 | Zero max_uses_per_user boundary (0 not < 0)",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "apply-coupon"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "{{student_id}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_901}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"ZERO-LIMIT-HW06\",\"total_amount\":500000,\"user_id\":901}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "2469e42d-d834-41f3-9df2-4cdd62821b93",
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"FR09-SA-003: reject coupon when max_uses_per_user is 0\", function () {",
+              "  pm.expect(j.success).to.not.eql(true);",
+              "  pm.expect(j.error).to.be.a(\"string\");",
+              "});"
+            ],
+            "_lastExecutionId": "8e598f96-8675-4452-b91c-7495970ce064"
+          }
+        }
+      ]
+    },
+    {
+      "id": "321ac4c4-82c8-4e20-987e-6876e2a9eeb3",
+      "name": "FR09-SA-004A | Expiry boundary immediately before expired_at",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "apply-coupon"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "{{student_id}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_901}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"EXPIRY-BOUNDARY-HW06\",\"total_amount\":500000,\"user_id\":901}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "d00404f3-a601-4b40-889b-5aaa02e642e2",
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"FR09-SA-004A: allow coupon immediately before expiry instant\", function () {",
+              "  pm.expect(j.success).to.eql(true);",
+              "  pm.expect(j.discount_amount).to.eql(50000);",
+              "  pm.expect(j.final_amount).to.eql(450000);",
+              "});"
+            ],
+            "_lastExecutionId": "4006c0d8-3654-4f84-93ba-264dc5d86ec4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5d8b0e1d-14ec-4636-8fbd-01148084598a",
+      "name": "FR09-SA-004B | Expiry boundary immediately after expired_at",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "apply-coupon"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "{{student_id}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_901}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"EXPIRY-BOUNDARY-HW06\",\"total_amount\":500000,\"user_id\":901}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "4ac7da99-78af-4f22-8f59-ea7036c0fa0c",
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"FR09-SA-004B: reject coupon immediately after expiry instant\", function () {",
+              "  pm.expect(j.success).to.not.eql(true);",
+              "  pm.expect(j.error).to.be.a(\"string\");",
+              "});"
+            ],
+            "_lastExecutionId": "e82a15fa-a898-473f-abb9-136a10c49ec0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "58bd733b-d991-4b9b-b4f5-038a5fc3d67e",
+      "name": "FR09-SA-005 | Fixed discount equal to order total & min_order_amount",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "apply-coupon"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "{{student_id}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_901}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"EQUAL-TOTAL-HW06\",\"total_amount\":500000,\"user_id\":901}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "bdbb9978-4adc-4235-bebe-eb35864304b8",
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"FR09-SA-005: apply fixed discount=500000 yielding final_amount=0 under C3 >=\", function () {",
+              "  pm.expect(j.success).to.eql(true);",
+              "  pm.expect(j.discount_amount).to.eql(500000);",
+              "  pm.expect(j.final_amount).to.eql(0);",
+              "});"
+            ],
+            "_lastExecutionId": "7052bb19-fafe-4ed2-bde9-dd5d7b55673a"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "5b4934f9-e28a-4d93-8131-a35f7d8486e3",
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: pm.environment.get(\"student_id\") || \"23120325\" });",
+          "console.log(\"X-Student-Id=\" + pm.request.headers.get(\"X-Student-Id\") + \" | item=\" + pm.info.requestName);"
+        ],
+        "_lastExecutionId": "d006f2ab-f8fe-4877-af7c-25aa5f0bee69"
+      }
+    }
+  ],
+  "variable": [],
+  "info": {
+    "_postman_id": "b81afc40-3f09-4af4-a337-ef0909000099",
+    "name": "HW06 - FR-09 Self-Added Cases (FR09-SA-001..005)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "5 self-added boundary/security/state test cases (6 requests including before/after expiry probes for FR09-SA-004).",
+      "type": "text/plain"
+    }
+  }
+}

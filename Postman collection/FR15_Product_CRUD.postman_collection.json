@@ -1,0 +1,2596 @@
+{
+  "info": {
+    "_postman_id": "fr15-product-create-hw06",
+    "name": "HW06 FR15 Product Creation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "FR15 POST product cases; GET list/detail read-back is performed by each Postman test script."
+  },
+  "item": [
+    {
+      "name": "Positive tests",
+      "item": [
+        {
+          "name": "FR15-001 — Create a product using valid values and verify it through GET detail.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-001-standard\",\"price\":1201,\"description\":\"description-1\",\"imageUrl\":\"https://example.test/fr15/1.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-001-standard\"; const expectedFields={\"name\":\"FR15-001-standard\",\"price\":1201,\"description\":\"description-1\",\"imageUrl\":\"https://example.test/fr15/1.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-008 — Observe a whitespace-only name; FR-15 does not state whether whitespace is trimmed or considered empty.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"   \",\"price\":1208,\"description\":\"description-8\",\"imageUrl\":\"https://example.test/fr15/8.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=\"   \"; const expectedFields={\"name\":\"   \",\"price\":1208,\"description\":\"description-8\",\"imageUrl\":\"https://example.test/fr15/8.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-018 — Create a product using another existing seeded category.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-018-category-2\",\"price\":1218,\"description\":\"description-18\",\"imageUrl\":\"https://example.test/fr15/18.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-018-category-2\"; const expectedFields={\"name\":\"FR15-018-category-2\",\"price\":1218,\"description\":\"description-18\",\"imageUrl\":\"https://example.test/fr15/18.png\",\"category_id\":2}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-021 — Observe a numeric-string category ID; identifier JSON type is not explicitly specified.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-021-category-string\",\"price\":1221,\"description\":\"description-21\",\"imageUrl\":\"https://example.test/fr15/21.png\",\"category_id\":\"2\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=\"FR15-021-category-string\"; const expectedFields={\"name\":\"FR15-021-category-string\",\"price\":1221,\"description\":\"description-21\",\"imageUrl\":\"https://example.test/fr15/21.png\",\"category_id\":\"2\"}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-022 — Observe a numeric name value; FR-15 does not expressly specify the JSON type of name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":12345,\"price\":1222,\"description\":\"description-22\",\"imageUrl\":\"https://example.test/fr15/22.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=null; const expectedFields={\"name\":12345,\"price\":1222,\"description\":\"description-22\",\"imageUrl\":\"https://example.test/fr15/22.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-023 — Observe an object supplied as name; name type handling is not explicitly specified.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":{\"value\":\"object\"},\"price\":1223,\"description\":\"description-23\",\"imageUrl\":\"https://example.test/fr15/23.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=null; const expectedFields={\"name\":{\"value\":\"object\"},\"price\":1223,\"description\":\"description-23\",\"imageUrl\":\"https://example.test/fr15/23.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-027 — Observe an array as the top-level JSON value.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "[]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=null; const expectedFields=[]; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-028 — Observe JSON null as the top-level request value.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "null",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=null; const expectedFields=\"null\"; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-029 — Observe malformed JSON syntax.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=null; const expectedFields=\"{\"; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-030 — Observe creation when description is omitted.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-030-no-description\",\"price\":1230,\"imageUrl\":\"https://example.test/fr15/30.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=\"FR15-030-no-description\"; const expectedFields={\"name\":\"FR15-030-no-description\",\"price\":1230,\"imageUrl\":\"https://example.test/fr15/30.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-038 — Create a product with Unicode and emoji in the name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-038-café-東京-📦\",\"price\":1238,\"description\":\"description-38\",\"imageUrl\":\"https://example.test/fr15/38.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-038-café-東京-📦\"; const expectedFields={\"name\":\"FR15-038-café-東京-📦\",\"price\":1238,\"description\":\"description-38\",\"imageUrl\":\"https://example.test/fr15/38.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Boundary tests",
+      "item": [
+        {
+          "name": "FR15-002 — Accept a one-character product name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Z\",\"price\":1202,\"description\":\"description-2\",\"imageUrl\":\"https://example.test/fr15/2.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"Z\"; const expectedFields={\"name\":\"Z\",\"price\":1202,\"description\":\"description-2\",\"imageUrl\":\"https://example.test/fr15/2.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-003 — Accept a product name of 254 characters.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\",\"price\":1203,\"description\":\"description-3\",\"imageUrl\":\"https://example.test/fr15/3.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\"; const expectedFields={\"name\":\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\",\"price\":1203,\"description\":\"description-3\",\"imageUrl\":\"https://example.test/fr15/3.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-004 — Accept a product name at the 255-character maximum.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\",\"price\":1204,\"description\":\"description-4\",\"imageUrl\":\"https://example.test/fr15/4.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\"; const expectedFields={\"name\":\"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\",\"price\":1204,\"description\":\"description-4\",\"imageUrl\":\"https://example.test/fr15/4.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-005 — Reject a product name of 256 characters.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\",\"price\":1205,\"description\":\"description-5\",\"imageUrl\":\"https://example.test/fr15/5.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\"; const expectedFields={\"name\":\"PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\",\"price\":1205,\"description\":\"description-5\",\"imageUrl\":\"https://example.test/fr15/5.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-011 — Reject price zero.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-011-zero-price\",\"price\":0,\"description\":\"description-11\",\"imageUrl\":\"https://example.test/fr15/11.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-011-zero-price\"; const expectedFields={\"name\":\"FR15-011-zero-price\",\"price\":0,\"description\":\"description-11\",\"imageUrl\":\"https://example.test/fr15/11.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-013 — Accept a small positive numeric price.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-013-small-positive\",\"price\":0.01,\"description\":\"description-13\",\"imageUrl\":\"https://example.test/fr15/13.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-013-small-positive\"; const expectedFields={\"name\":\"FR15-013-small-positive\",\"price\":0.01,\"description\":\"description-13\",\"imageUrl\":\"https://example.test/fr15/13.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-014 — Accept the smallest positive integer price example.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-014-price-one\",\"price\":1,\"description\":\"description-14\",\"imageUrl\":\"https://example.test/fr15/14.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-014-price-one\"; const expectedFields={\"name\":\"FR15-014-price-one\",\"price\":1,\"description\":\"description-14\",\"imageUrl\":\"https://example.test/fr15/14.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative tests",
+      "item": [
+        {
+          "name": "FR15-006 — Reject a request with the required name field missing.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\":1206,\"description\":\"description-6\",\"imageUrl\":\"https://example.test/fr15/6.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=null; const expectedFields={\"price\":1206,\"description\":\"description-6\",\"imageUrl\":\"https://example.test/fr15/6.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-007 — Reject an empty product name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"\",\"price\":1207,\"description\":\"description-7\",\"imageUrl\":\"https://example.test/fr15/7.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"\"; const expectedFields={\"name\":\"\",\"price\":1207,\"description\":\"description-7\",\"imageUrl\":\"https://example.test/fr15/7.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-009 — Reject null for the required product name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":null,\"price\":1209,\"description\":\"description-9\",\"imageUrl\":\"https://example.test/fr15/9.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=null; const expectedFields={\"name\":null,\"price\":1209,\"description\":\"description-9\",\"imageUrl\":\"https://example.test/fr15/9.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-010 — Reject a request with the required price field missing.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"unused\",\"description\":\"description-10\",\"imageUrl\":\"https://example.test/fr15/10.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"unused\"; const expectedFields={\"name\":\"unused\",\"description\":\"description-10\",\"imageUrl\":\"https://example.test/fr15/10.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-012 — Reject a negative price.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-012-negative-price\",\"price\":-1,\"description\":\"description-12\",\"imageUrl\":\"https://example.test/fr15/12.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-012-negative-price\"; const expectedFields={\"name\":\"FR15-012-negative-price\",\"price\":-1,\"description\":\"description-12\",\"imageUrl\":\"https://example.test/fr15/12.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-015 — Reject a string value for price because FR-15 requires a number.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-015-string-price\",\"price\":\"1200\",\"description\":\"description-15\",\"imageUrl\":\"https://example.test/fr15/15.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-015-string-price\"; const expectedFields={\"name\":\"FR15-015-string-price\",\"price\":\"1200\",\"description\":\"description-15\",\"imageUrl\":\"https://example.test/fr15/15.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-016 — Reject null for the required price.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-016-null-price\",\"price\":null,\"description\":\"description-16\",\"imageUrl\":\"https://example.test/fr15/16.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-016-null-price\"; const expectedFields={\"name\":\"FR15-016-null-price\",\"price\":null,\"description\":\"description-16\",\"imageUrl\":\"https://example.test/fr15/16.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-017 — Reject a request with the required category field missing.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-017-missing-category\",\"price\":1217,\"description\":\"description-17\",\"imageUrl\":\"https://example.test/fr15/17.png\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-017-missing-category\"; const expectedFields={\"name\":\"FR15-017-missing-category\",\"price\":1217,\"description\":\"description-17\",\"imageUrl\":\"https://example.test/fr15/17.png\"}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-019 — Reject a category ID that is not in the existing category list.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-019-unknown-category\",\"price\":1219,\"description\":\"description-19\",\"imageUrl\":\"https://example.test/fr15/19.png\",\"category_id\":999999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-019-unknown-category\"; const expectedFields={\"name\":\"FR15-019-unknown-category\",\"price\":1219,\"description\":\"description-19\",\"imageUrl\":\"https://example.test/fr15/19.png\",\"category_id\":999999}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-020 — Reject null for the required category.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-020-null-category\",\"price\":1220,\"description\":\"description-20\",\"imageUrl\":\"https://example.test/fr15/20.png\",\"category_id\":null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-020-null-category\"; const expectedFields={\"name\":\"FR15-020-null-category\",\"price\":1220,\"description\":\"description-20\",\"imageUrl\":\"https://example.test/fr15/20.png\",\"category_id\":null}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-024 — Reject a boolean price because it is not a number.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-024-bool-price\",\"price\":true,\"description\":\"description-24\",\"imageUrl\":\"https://example.test/fr15/24.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-024-bool-price\"; const expectedFields={\"name\":\"FR15-024-bool-price\",\"price\":true,\"description\":\"description-24\",\"imageUrl\":\"https://example.test/fr15/24.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-025 — Reject an array price because it is not a number.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-025-array-price\",\"price\":[1200],\"description\":\"description-25\",\"imageUrl\":\"https://example.test/fr15/25.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-025-array-price\"; const expectedFields={\"name\":\"FR15-025-array-price\",\"price\":[1200],\"description\":\"description-25\",\"imageUrl\":\"https://example.test/fr15/25.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-026 — Reject an empty object because all three required fields are absent.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=null; const expectedFields={}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data integrity",
+      "item": [
+        {
+          "name": "FR15-031 — Original AI oracle: reject malformed imageUrl format.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-031-malformed-url\",\"price\":1231,\"description\":\"description-31\",\"imageUrl\":\"not a URL\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=\"FR15-031-malformed-url\"; const expectedFields={\"name\":\"FR15-031-malformed-url\",\"price\":1231,\"description\":\"description-31\",\"imageUrl\":\"not a URL\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-032 — Observe an unknown extra request property.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-032-extra-field\",\"price\":1232,\"description\":\"description-32\",\"imageUrl\":\"https://example.test/fr15/32.png\",\"category_id\":1,\"isAdmin\":true}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=\"FR15-032-extra-field\"; const expectedFields={\"name\":\"FR15-032-extra-field\",\"price\":1232,\"description\":\"description-32\",\"imageUrl\":\"https://example.test/fr15/32.png\",\"category_id\":1,\"isAdmin\":true}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-033 — Observe JSON sent with a non-JSON Content-Type.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-033-text-content-type\",\"price\":1233,\"description\":\"description-33\",\"imageUrl\":\"https://example.test/fr15/33.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=\"FR15-033-text-content-type\"; const expectedFields={\"name\":\"FR15-033-text-content-type\",\"price\":1233,\"description\":\"description-33\",\"imageUrl\":\"https://example.test/fr15/33.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-040 — Observe creating another product with an existing product name.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"iPhone 15 Pro Max\",\"price\":1240,\"description\":\"description-40\",\"imageUrl\":\"https://example.test/fr15/40.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"OBSERVE\"; const expectedName=\"iPhone 15 Pro Max\"; const expectedFields={\"name\":\"iPhone 15 Pro Max\",\"price\":1240,\"description\":\"description-40\",\"imageUrl\":\"https://example.test/fr15/40.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "FR15-034 — Verify that a request without Authorization cannot create a product.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-034-no-auth\",\"price\":1234,\"description\":\"description-34\",\"imageUrl\":\"https://example.test/fr15/34.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-034-no-auth\"; const expectedFields={\"name\":\"FR15-034-no-auth\",\"price\":1234,\"description\":\"description-34\",\"imageUrl\":\"https://example.test/fr15/34.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-035 — Verify that an invalid JWT cannot create a product.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{invalidJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-035-invalid-jwt\",\"price\":1235,\"description\":\"description-35\",\"imageUrl\":\"https://example.test/fr15/35.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-035-invalid-jwt\"; const expectedFields={\"name\":\"FR15-035-invalid-jwt\",\"price\":1235,\"description\":\"description-35\",\"imageUrl\":\"https://example.test/fr15/35.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-036 — Verify that a valid non-admin user JWT cannot create a product.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validUserJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-036-user-role\",\"price\":1236,\"description\":\"description-36\",\"imageUrl\":\"https://example.test/fr15/36.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"REJECT\"; const expectedName=\"FR15-036-user-role\"; const expectedFields={\"name\":\"FR15-036-user-role\",\"price\":1236,\"description\":\"description-36\",\"imageUrl\":\"https://example.test/fr15/36.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security tests",
+      "item": [
+        {
+          "name": "FR15-037 — Store a SQL-like product name as literal data without changing query structure.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR15-037'); DROP TABLE products;--\",\"price\":1237,\"description\":\"description-37\",\"imageUrl\":\"https://example.test/fr15/37.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"FR15-037'); DROP TABLE products;--\"; const expectedFields={\"name\":\"FR15-037'); DROP TABLE products;--\",\"price\":1237,\"description\":\"description-37\",\"imageUrl\":\"https://example.test/fr15/37.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR15-039 — Store HTML-like markup as product-name data; frontend rendering safety remains out of scope.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{validAdminJwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"<script>qa()</script>\",\"price\":1239,\"description\":\"description-39\",\"imageUrl\":\"https://example.test/fr15/39.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const outcome=\"CREATE\"; const expectedName=\"<script>qa()</script>\"; const expectedFields={\"name\":\"<script>qa()</script>\",\"price\":1239,\"description\":\"description-39\",\"imageUrl\":\"https://example.test/fr15/39.png\",\"category_id\":1}; const priorCount = Number(pm.environment.get('knownProductCount') || 5);",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(err,res){",
+                  " if(err||!res){if(outcome!=='OBSERVE')pm.test('GET list available for state verification',function(){pm.expect(err,'GET request error').to.equal(null);});return;}",
+                  " let products;try{products=res.json();}catch(e){if(outcome!=='OBSERVE')pm.test('GET list returns JSON array',function(){throw e;});return;}",
+                  " if(!Array.isArray(products)){if(outcome!=='OBSERVE')pm.test('GET list returns array',function(){pm.expect(products).to.be.an('array');});return;}",
+                  " if(outcome==='CREATE'){",
+                  "   const found=products.find(p=>p.name===expectedName);",
+                  "   pm.test('FR-15 product is persisted and visible in product list',function(){pm.expect(found,'created product').to.exist;});",
+                  "   if(found){",
+                  "   pm.test('Persisted product values match submitted values',function(){pm.expect(Number(found.price)).to.equal(Number(expectedFields.price));pm.expect(Number(found.category_id)).to.equal(Number(expectedFields.category_id));if(Object.prototype.hasOwnProperty.call(expectedFields,'description'))pm.expect(found.description).to.equal(expectedFields.description);if(Object.prototype.hasOwnProperty.call(expectedFields,'imageUrl'))pm.expect(found.imageUrl).to.equal(expectedFields.imageUrl);});",
+                  "     pm.environment.set('knownProductCount',String(products.length));",
+                  "     pm.environment.set('lastCreatedProductId',String(found.id));",
+                  "     pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+encodeURIComponent(found.id),method:'GET',header:{'X-Student-Id':pm.environment.get('studentId')}},function(detailErr,detailRes){",
+                  "       pm.test('Created product can be retrieved by ID',function(){pm.expect(detailErr,'GET detail error').to.equal(null);pm.expect(detailRes,'GET detail response').to.exist;const item=detailRes.json();pm.expect(item.name).to.equal(expectedName);pm.expect(Number(item.price)).to.equal(Number(expectedFields.price));pm.expect(Number(item.category_id)).to.equal(Number(expectedFields.category_id));});",
+                  "     });",
+                  "   }",
+                  " } else if(outcome==='REJECT'){",
+                  "   const sameName=expectedName===null?false:products.some(p=>p.name===expectedName);",
+                  "   pm.test('Rejected input does not create a product',function(){pm.expect(products.length,'product count').to.equal(priorCount);if(expectedName!==null)pm.expect(sameName,'product with rejected name').to.equal(false);});",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " } else {",
+                  "   pm.environment.set('knownProductCount',String(products.length));",
+                  " }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

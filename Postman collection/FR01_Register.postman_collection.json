@@ -1,0 +1,2339 @@
+{
+  "info": {
+    "_postman_id": "23120325-hw06-fr01-register",
+    "name": "FR-01 Register API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "43 test cases REG-001..REG-043. Per-request X-Student-Id header. Actual results are populated only after execution."
+  },
+  "item": [
+    {
+      "name": "Preconditions",
+      "item": [
+        {
+          "name": "Setup REG-042 invalid-password first attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.042@example.com\",\n  \"password\": \"abcdefg1!\",\n  \"confirmPassword\": \"abcdefg1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Setup request, not counted as a test case. Required to establish REG-042 precondition. Expected FR-01 rejection; status/error body Unspecified."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"SETUP=REG-042; inspect account state before retry; no Actual Result prefilled.\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-001",
+      "item": [
+        {
+          "name": "REG-001 | Valid registration; password confirmation matches",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.001@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; all fields valid\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-001; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-002",
+      "item": [
+        {
+          "name": "REG-002 | Missing name",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hw06.23120325.002@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; remaining fields valid\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-002; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-003",
+      "item": [
+        {
+          "name": "REG-003 | Empty name",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"hw06.23120325.003@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; remaining fields valid\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-003; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-004",
+      "item": [
+        {
+          "name": "REG-004 | Malformed email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"reg004.example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Email not previously used\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-004; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-005",
+      "item": [
+        {
+          "name": "REG-005 | Duplicate email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van B\",\n  \"email\": \"admin@eshop.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Seed user admin@eshop.com already exists\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-005; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-006",
+      "item": [
+        {
+          "name": "REG-006 | Confirmation mismatch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.006@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef2!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; valid password\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-006; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-007",
+      "item": [
+        {
+          "name": "REG-007 | Missing confirmPassword",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.007@example.com\",\n  \"password\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; valid password\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-007; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-008",
+      "item": [
+        {
+          "name": "REG-008 | Password contains allowed special character $",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.008@example.com\",\n  \"password\": \"Abcdef1$\",\n  \"confirmPassword\": \"Abcdef1$\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-008; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-009",
+      "item": [
+        {
+          "name": "REG-009 | Password contains allowed special character !",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.009@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-009; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-010",
+      "item": [
+        {
+          "name": "REG-010 | Password contains allowed special character %",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.010@example.com\",\n  \"password\": \"Abcdef1%\",\n  \"confirmPassword\": \"Abcdef1%\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-010; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-011",
+      "item": [
+        {
+          "name": "REG-011 | Password contains allowed special character *",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.011@example.com\",\n  \"password\": \"Abcdef1*\",\n  \"confirmPassword\": \"Abcdef1*\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-011; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-012",
+      "item": [
+        {
+          "name": "REG-012 | Password contains allowed special character ?",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.012@example.com\",\n  \"password\": \"Abcdef1?\",\n  \"confirmPassword\": \"Abcdef1?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-012; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-013",
+      "item": [
+        {
+          "name": "REG-013 | Password contains allowed special character &",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.013@example.com\",\n  \"password\": \"Abcdef1&\",\n  \"confirmPassword\": \"Abcdef1&\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-013; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-014",
+      "item": [
+        {
+          "name": "REG-014 | Email contains internal whitespace and is malformed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"new user@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-014; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-015",
+      "item": [
+        {
+          "name": "REG-015 | Password length is 7; all other password classes present",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.015@example.com\",\n  \"password\": \"Abcde1!\",\n  \"confirmPassword\": \"Abcde1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Boundary Value Analysis\nPreconditions: Unique email; confirmation matches\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-015; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-016",
+      "item": [
+        {
+          "name": "REG-016 | Password length is exactly 8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.016@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Boundary Value Analysis\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-016; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-017",
+      "item": [
+        {
+          "name": "REG-017 | Password length is 9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.017@example.com\",\n  \"password\": \"Abcdef1!x\",\n  \"confirmPassword\": \"Abcdef1!x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Boundary Value Analysis\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-017; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-018",
+      "item": [
+        {
+          "name": "REG-018 | Password lacks uppercase only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.018@example.com\",\n  \"password\": \"abcdefg1!\",\n  \"confirmPassword\": \"abcdefg1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: 9 chars; lowercase, digit, special present\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-018; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-019",
+      "item": [
+        {
+          "name": "REG-019 | Password lacks lowercase only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.019@example.com\",\n  \"password\": \"ABCDEFG1!\",\n  \"confirmPassword\": \"ABCDEFG1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: 9 chars; uppercase, digit, special present\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-019; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-020",
+      "item": [
+        {
+          "name": "REG-020 | Password lacks digit only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.020@example.com\",\n  \"password\": \"Abcdefgh!\",\n  \"confirmPassword\": \"Abcdefgh!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: 9 chars; uppercase, lowercase, special present\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-020; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-021",
+      "item": [
+        {
+          "name": "REG-021 | Password lacks allowed special character only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.021@example.com\",\n  \"password\": \"Abcdefg1\",\n  \"confirmPassword\": \"Abcdefg1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: 8 chars; uppercase, lowercase, digit present\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-021; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-022",
+      "item": [
+        {
+          "name": "REG-022 | Empty password; violates multiple password conditions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.022@example.com\",\n  \"password\": \"\",\n  \"confirmPassword\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-022; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-023",
+      "item": [
+        {
+          "name": "REG-023 | Missing password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.023@example.com\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-023; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-024",
+      "item": [
+        {
+          "name": "REG-024 | Empty confirmation mismatches valid password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.024@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-024; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-025",
+      "item": [
+        {
+          "name": "REG-025 | Name contains whitespace only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"   \",\n  \"email\": \"hw06.23120325.025@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email; other fields valid\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-025; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-026",
+      "item": [
+        {
+          "name": "REG-026 | Email has wrong JSON type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": 123,\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique registration otherwise\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-026; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-027",
+      "item": [
+        {
+          "name": "REG-027 | Password has wrong JSON type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.027@example.com\",\n  \"password\": 12345678,\n  \"confirmPassword\": 12345678\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-027; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-028",
+      "item": [
+        {
+          "name": "REG-028 | Name has wrong JSON type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": 123,\n  \"email\": \"hw06.23120325.028@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email; other fields valid\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-028; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-029",
+      "item": [
+        {
+          "name": "REG-029 | Confirmation has wrong JSON type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.029@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": 12345678\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email; valid password\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-029; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-030",
+      "item": [
+        {
+          "name": "REG-030 | Email has leading and trailing whitespace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \" hw06.23120325.030@example.com \",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-030; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-031",
+      "item": [
+        {
+          "name": "REG-031 | SQL-like input in name; verify no database structure/data side effects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Robert'); DROP TABLE users;--\",\n  \"email\": \"hw06.23120325.031@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Isolated cloned database only; unique email\nExpected: SQL-like input must not alter SQL/database structure; overall account acceptance is Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-031; KIND=security; EXPECTED=Expected: SQL-like input must not alter SQL/database structure; overall account acceptance is Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-032",
+      "item": [
+        {
+          "name": "REG-032 | SQL-like string in password is treated as input data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.032@example.com\",\n  \"password\": \"Abcde1' OR '1'='1!\",\n  \"confirmPassword\": \"Abcde1' OR '1'='1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Unique email; password meets length and character classes\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-032; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-033",
+      "item": [
+        {
+          "name": "REG-033 | Name includes apostrophe; verify literal handling",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van O'Neil\",\n  \"email\": \"hw06.23120325.033@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Unique email\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-033; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-034",
+      "item": [
+        {
+          "name": "REG-034 | Check password is not stored as plaintext",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.034@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Unique email; inspect isolated test database after request\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-034; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-035",
+      "item": [
+        {
+          "name": "REG-035 | Check response does not contain password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.035@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Security Testing\nPreconditions: Unique email\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-035; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });",
+                  "pm.test(\"Response does not expose password\", function () { pm.expect(pm.response.text()).to.not.include(\"Abcdef1!\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-036",
+      "item": [
+        {
+          "name": "REG-036 | User absent before request; present after valid registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.036@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: State Transition Testing\nPreconditions: Unique email; compare database before and after\nExpected: HTTP 200 and response message/id per API specification.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-036; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-037",
+      "item": [
+        {
+          "name": "REG-037 | Duplicate registration must not mutate existing account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Changed Name\",\n  \"email\": \"admin@eshop.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: State Transition Testing\nPreconditions: Seed user admin@eshop.com exists; compare existing record before/after\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-037; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-038",
+      "item": [
+        {
+          "name": "REG-038 | Rejected weak-password request must leave account absent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.038@example.com\",\n  \"password\": \"abcdefg1!\",\n  \"confirmPassword\": \"abcdefg1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: State Transition Testing\nPreconditions: Unique email; password lacks uppercase\nExpected FR-01 rejection; HTTP status and error body are Unspecified.\nSource: AI-generated\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-038; KIND=reject; EXPECTED=Expected FR-01 rejection; HTTP status and error body are Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-039",
+      "item": [
+        {
+          "name": "REG-039 | Password contains allowed special character @",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.039@example.com\",\n  \"password\": \"Abcdef1@\",\n  \"confirmPassword\": \"Abcdef1@\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Equivalence Partitioning\nPreconditions: Unique email; confirmation matches\nExpected: HTTP 200 and response message/id per API specification.\nSource: Self-added\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-039; KIND=success; EXPECTED=Expected: HTTP 200 and response message/id per API specification.');",
+                  "pm.test(\"Documented success status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Success response has documented message and numeric id\", function () { const b=pm.response.json(); pm.expect(b.message).to.eql(\"User registered successfully\"); pm.expect(b.id).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-040",
+      "item": [
+        {
+          "name": "REG-040 | Email differs only by letter case from existing seed user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van B\",\n  \"email\": \"TEST@eshop.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Seed test@eshop.com exists; case sensitivity not specified\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: Self-added\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-040; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-041",
+      "item": [
+        {
+          "name": "REG-041 | Two concurrent registration requests use the same email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.041@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: State Transition Testing\nPreconditions: Email absent; run two independent Newman processes concurrently\nExpected: at most one account for the unique email; rejected-request status/body Unspecified.\nSource: Self-added\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-041; KIND=concurrent; EXPECTED=Expected: at most one account for the unique email; rejected-request status/body Unspecified.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-042",
+      "item": [
+        {
+          "name": "REG-042 | Retry valid registration after prior invalid-password request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.042@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: State Transition Testing\nPreconditions: Run failed-attempt setup first; retry only if no account was created\nExpected: retry succeeds with HTTP 200 only if prior invalid request was rejected and account remains absent.\nSource: Self-added\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-042; KIND=retry; EXPECTED=Expected: retry succeeds with HTTP 200 only if prior invalid request was rejected and account remains absent.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REG-043",
+      "item": [
+        {
+          "name": "REG-043 | Valid JSON body sent with Content-Type text/plain",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"hw06.23120325.043@example.com\",\n  \"password\": \"Abcdef1!\",\n  \"confirmPassword\": \"Abcdef1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "Technique: Negative Testing\nPreconditions: Unique email; only Content-Type differs from API request contract\nExpected Result: Unspecified; observe behavior only, do not score PASS/FAIL.\nSource: Self-added\nActual Result: Chưa thực thi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('TC=REG-043; KIND=unspecified; EXPECTED=Expected Result: Unspecified; observe behavior only, do not score PASS/FAIL.');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "studentId",
+      "value": "23120325"
+    }
+  ]
+}

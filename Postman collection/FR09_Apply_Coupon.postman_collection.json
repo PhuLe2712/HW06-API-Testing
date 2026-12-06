@@ -1,0 +1,2378 @@
+{
+  "info": {
+    "_postman_id": "b81afc40-3f09-4af4-a337-ef0909000009",
+    "name": "HW06 - FR-09 Apply Coupon",
+    "description": "40 sequential API test requests generated from the audited FR09_Test_Cases.csv. See individual request descriptions for the CSV preconditions, expected result, and audit status.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "FR09-001",
+      "description": "**Test Case ID:** FR09-001\n\n**Objective:** Happy path: apply SAVE10 and verify percent formula\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=50000 and final_amount=450000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; percent formula (README.md lines 112–126)\n\n**Source Code Reference:** server.js lines 363–413; database.js lines 106–107",
+      "item": [
+        {
+          "name": "FR09-001 - Happy path: apply SAVE10 and verify percent formula",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-001\n\n**Objective:** Happy path: apply SAVE10 and verify percent formula\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=50000 and final_amount=450000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; percent formula (README.md lines 112–126)\n\n**Source Code Reference:** server.js lines 363–413; database.js lines 106–107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-001: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(50000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(450000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-002",
+      "description": "**Test Case ID:** FR09-002\n\n**Objective:** Apply a fixed-discount coupon above its minimum\n\n**Preconditions:** Isolated test fixture: coupon BIGBUY exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=50000 and final_amount=450001; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; fixed formula\n\n**Source Code Reference:** server.js lines 379–406; database.js lines 108–108",
+      "item": [
+        {
+          "name": "FR09-002 - Apply a fixed-discount coupon above its minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"BIGBUY\",\"total_amount\":500001,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-002\n\n**Objective:** Apply a fixed-discount coupon above its minimum\n\n**Preconditions:** Isolated test fixture: coupon BIGBUY exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=50000 and final_amount=450001; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; fixed formula\n\n**Source Code Reference:** server.js lines 379–406; database.js lines 108–108"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-002: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(50000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(450001);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-003",
+      "description": "**Test Case ID:** FR09-003\n\n**Objective:** Verify percent formula just above SAVE10 minimum\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=30000.1 and final_amount=270000.9; no rounding is specified. Other fields and HTTP status are Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C3; percent and final amount formulas\n\n**Source Code Reference:** server.js lines 379–406; database.js line 107",
+      "item": [
+        {
+          "name": "FR09-003 - Verify percent formula just above SAVE10 minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":300001,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-003\n\n**Objective:** Verify percent formula just above SAVE10 minimum\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=30000.1 and final_amount=270000.9; no rounding is specified. Other fields and HTTP status are Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C3; percent and final amount formulas\n\n**Source Code Reference:** server.js lines 379–406; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-003: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(30000.1);",
+                  "  pm.expect(responseJson.final_amount).to.eql(270000.9);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-004",
+      "description": "**Test Case ID:** FR09-004\n\n**Objective:** Verify coupon eligibility below VIP100 usage limit\n\n**Preconditions:** Isolated test fixture: coupon VIP100 exists and is active/unexpired; coupon_usage contains 1 row(s) for this coupon_id and user_id=901; max_uses_per_user=2. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=100000 and final_amount=300000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; usage_count < max_uses_per_user\n\n**Source Code Reference:** server.js lines 386–412; database.js line 109",
+      "item": [
+        {
+          "name": "FR09-004 - Verify coupon eligibility below VIP100 usage limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"VIP100\",\"total_amount\":400000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-004\n\n**Objective:** Verify coupon eligibility below VIP100 usage limit\n\n**Preconditions:** Isolated test fixture: coupon VIP100 exists and is active/unexpired; coupon_usage contains 1 row(s) for this coupon_id and user_id=901; max_uses_per_user=2. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=100000 and final_amount=300000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1–C5; usage_count < max_uses_per_user\n\n**Source Code Reference:** server.js lines 386–412; database.js line 109"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-004: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(100000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(300000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-005",
+      "description": "**Test Case ID:** FR09-005\n\n**Objective:** Boundary: total equals SAVE10 minimum\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon under FR-09 C3. JSON response must contain discount_amount=30000 and final_amount=270000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3 uses >=; percent formula\n\n**Source Code Reference:** server.js lines 379, 434–437; database.js line 107",
+      "item": [
+        {
+          "name": "FR09-005 - Boundary: total equals SAVE10 minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":300000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-005\n\n**Objective:** Boundary: total equals SAVE10 minimum\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon under FR-09 C3. JSON response must contain discount_amount=30000 and final_amount=270000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3 uses >=; percent formula\n\n**Source Code Reference:** server.js lines 379, 434–437; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-005: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(30000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(270000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-006",
+      "description": "**Test Case ID:** FR09-006\n\n**Objective:** Boundary: total one unit below SAVE10 minimum\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: total must be >= minimum\n\n**Source Code Reference:** server.js lines 379, 434–437; database.js line 107",
+      "item": [
+        {
+          "name": "FR09-006 - Boundary: total one unit below SAVE10 minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":299999,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-006\n\n**Objective:** Boundary: total one unit below SAVE10 minimum\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: total must be >= minimum\n\n**Source Code Reference:** server.js lines 379, 434–437; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-006: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-007",
+      "description": "**Test Case ID:** FR09-007\n\n**Objective:** Reject a code absent from the coupon store\n\n**Preconditions:** No coupon row has code NO-SUCH-CODE; other conditions supplied as valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1: code exists and is active\n\n**Source Code Reference:** server.js lines 369–376",
+      "item": [
+        {
+          "name": "FR09-007 - Reject a code absent from the coupon store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"NO-SUCH-CODE\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-007\n\n**Objective:** Reject a code absent from the coupon store\n\n**Preconditions:** No coupon row has code NO-SUCH-CODE; other conditions supplied as valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1: code exists and is active\n\n**Source Code Reference:** server.js lines 369–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-007: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-008",
+      "description": "**Test Case ID:** FR09-008\n\n**Objective:** Reject an existing inactive coupon\n\n**Preconditions:** Test fixture: INACTIVE-HW06 exists with is_active=0, future expiry, min_order_amount=300000; usage below limit.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1: is_active=1\n\n**Source Code Reference:** server.js lines 369–376",
+      "item": [
+        {
+          "name": "FR09-008 - Reject an existing inactive coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"INACTIVE-HW06\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-008\n\n**Objective:** Reject an existing inactive coupon\n\n**Preconditions:** Test fixture: INACTIVE-HW06 exists with is_active=0, future expiry, min_order_amount=300000; usage below limit.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1: is_active=1\n\n**Source Code Reference:** server.js lines 369–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-008: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-009",
+      "description": "**Test Case ID:** FR09-009\n\n**Objective:** Reject an expired coupon\n\n**Preconditions:** Seed coupon EXPIRED is active but expired (2020-01-01); total exceeds its 100000 minimum; usage below limit.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C2: current date before expired_at\n\n**Source Code Reference:** server.js lines 379–384; database.js line 110",
+      "item": [
+        {
+          "name": "FR09-009 - Reject an expired coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"EXPIRED\",\"total_amount\":100001,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-009\n\n**Objective:** Reject an expired coupon\n\n**Preconditions:** Seed coupon EXPIRED is active but expired (2020-01-01); total exceeds its 100000 minimum; usage below limit.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C2: current date before expired_at\n\n**Source Code Reference:** server.js lines 379–384; database.js line 110"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-009: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-010",
+      "description": "**Test Case ID:** FR09-010\n\n**Objective:** Missing code field\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Coupon must not be applied under C1 because no existing active code is supplied. Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code; exact missing-field response unspecified\n\n**Source Code Reference:** server.js lines 364–376",
+      "item": [
+        {
+          "name": "FR09-010 - Missing code field",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-010\n\n**Objective:** Missing code field\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Coupon must not be applied under C1 because no existing active code is supplied. Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code; exact missing-field response unspecified\n\n**Source Code Reference:** server.js lines 364–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-010: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-011",
+      "description": "**Test Case ID:** FR09-011\n\n**Objective:** Null code value\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Coupon must not be applied under C1 because null does not identify an existing active code. Exact error contract Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code; null/type rule not explicit\n\n**Source Code Reference:** server.js lines 364–376",
+      "item": [
+        {
+          "name": "FR09-011 - Null code value",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":null,\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-011\n\n**Objective:** Null code value\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Coupon must not be applied under C1 because null does not identify an existing active code. Exact error contract Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code; null/type rule not explicit\n\n**Source Code Reference:** server.js lines 364–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-011: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-012",
+      "description": "**Test Case ID:** FR09-012\n\n**Objective:** Empty code string\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code\n\n**Source Code Reference:** server.js lines 366–376",
+      "item": [
+        {
+          "name": "FR09-012 - Empty code string",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-012\n\n**Objective:** Empty code string\n\n**Preconditions:** Other fields valid; SAVE10 otherwise eligible.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 requires an existing coupon code\n\n**Source Code Reference:** server.js lines 366–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-012: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-013",
+      "description": "**Test Case ID:** FR09-013\n\n**Objective:** Code has wrong JSON type (number)\n\n**Preconditions:** No coupon with numeric code is defined; request otherwise has valid-looking data.\n\n**Expected Result:** Unspecified. Exploratory: observe whether numeric code is accepted/rejected and whether the service remains stable; no status/message oracle.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** Request body example only; code type validation Unspecified\n\n**Source Code Reference:** server.js lines 364–376",
+      "item": [
+        {
+          "name": "FR09-013 - Code has wrong JSON type (number)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":123,\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-013\n\n**Objective:** Code has wrong JSON type (number)\n\n**Preconditions:** No coupon with numeric code is defined; request otherwise has valid-looking data.\n\n**Expected Result:** Unspecified. Exploratory: observe whether numeric code is accepted/rejected and whether the service remains stable; no status/message oracle.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** Request body example only; code type validation Unspecified\n\n**Source Code Reference:** server.js lines 364–376"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-014",
+      "description": "**Test Case ID:** FR09-014\n\n**Objective:** Empty JSON object omits all request fields\n\n**Preconditions:** No fields supplied.\n\n**Expected Result:** Coupon must not be applied because C1 and C3 cannot be satisfied without code and total. Error body/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 and C3; API reference request fields at lines 156–162\n\n**Source Code Reference:** server.js lines 364–376",
+      "item": [
+        {
+          "name": "FR09-014 - Empty JSON object omits all request fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-014\n\n**Objective:** Empty JSON object omits all request fields\n\n**Preconditions:** No fields supplied.\n\n**Expected Result:** Coupon must not be applied because C1 and C3 cannot be satisfied without code and total. Error body/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1 and C3; API reference request fields at lines 156–162\n\n**Source Code Reference:** server.js lines 364–376"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-014: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-015",
+      "description": "**Test Case ID:** FR09-015\n\n**Objective:** Missing total_amount\n\n**Preconditions:** SAVE10 exists, active and unexpired; user use count below limit.\n\n**Expected Result:** Coupon must not be applied because C3 cannot be established without total_amount. Missing-field response/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3; explicit missing-field response rule Unspecified\n\n**Source Code Reference:** server.js lines 364, 379, 434–437",
+      "item": [
+        {
+          "name": "FR09-015 - Missing total_amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-015\n\n**Objective:** Missing total_amount\n\n**Preconditions:** SAVE10 exists, active and unexpired; user use count below limit.\n\n**Expected Result:** Coupon must not be applied because C3 cannot be established without total_amount. Missing-field response/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3; explicit missing-field response rule Unspecified\n\n**Source Code Reference:** server.js lines 364, 379, 434–437"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-015: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-016",
+      "description": "**Test Case ID:** FR09-016\n\n**Objective:** Null total_amount\n\n**Preconditions:** SAVE10 exists, active and unexpired; user use count below limit.\n\n**Expected Result:** Unspecified. Exploratory: observe null handling; exact type-validation and response behavior are not specified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C3; null handling not separately specified\n\n**Source Code Reference:** server.js lines 379, 434–437",
+      "item": [
+        {
+          "name": "FR09-016 - Null total_amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":null,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-016\n\n**Objective:** Null total_amount\n\n**Preconditions:** SAVE10 exists, active and unexpired; user use count below limit.\n\n**Expected Result:** Unspecified. Exploratory: observe null handling; exact type-validation and response behavior are not specified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C3; null handling not separately specified\n\n**Source Code Reference:** server.js lines 379, 434–437"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-017",
+      "description": "**Test Case ID:** FR09-017\n\n**Objective:** total_amount has wrong JSON type (string)\n\n**Preconditions:** SAVE10 eligible; send numeric-looking string rather than JSON number.\n\n**Expected Result:** Unspecified. Exploratory: observe whether numeric string is rejected or coerced; type/coercion and response schema are not specified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** API example gives number; no explicit type-validation rule\n\n**Source Code Reference:** server.js lines 364, 379",
+      "item": [
+        {
+          "name": "FR09-017 - total_amount has wrong JSON type (string)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":\"500000\",\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-017\n\n**Objective:** total_amount has wrong JSON type (string)\n\n**Preconditions:** SAVE10 eligible; send numeric-looking string rather than JSON number.\n\n**Expected Result:** Unspecified. Exploratory: observe whether numeric string is rejected or coerced; type/coercion and response schema are not specified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** API example gives number; no explicit type-validation rule\n\n**Source Code Reference:** server.js lines 364, 379"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-018",
+      "description": "**Test Case ID:** FR09-018\n\n**Objective:** Zero total is below coupon minimum\n\n**Preconditions:** SAVE10 minimum is 300000; other coupon conditions valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: 0 < 300000\n\n**Source Code Reference:** README.md line 118; database.js line 107",
+      "item": [
+        {
+          "name": "FR09-018 - Zero total is below coupon minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":0,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-018\n\n**Objective:** Zero total is below coupon minimum\n\n**Preconditions:** SAVE10 minimum is 300000; other coupon conditions valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: 0 < 300000\n\n**Source Code Reference:** README.md line 118; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-018: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-019",
+      "description": "**Test Case ID:** FR09-019\n\n**Objective:** Negative total is below coupon minimum\n\n**Preconditions:** SAVE10 minimum is 300000; other coupon conditions valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: -1 < 300000; no additional negative-value rule assumed\n\n**Source Code Reference:** README.md line 118; database.js line 107",
+      "item": [
+        {
+          "name": "FR09-019 - Negative total is below coupon minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":-1,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-019\n\n**Objective:** Negative total is below coupon minimum\n\n**Preconditions:** SAVE10 minimum is 300000; other coupon conditions valid.\n\n**Expected Result:** Requirement outcome: coupon must not be applied. Error body/schema and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3: -1 < 300000; no additional negative-value rule assumed\n\n**Source Code Reference:** README.md line 118; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-019: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-020",
+      "description": "**Test Case ID:** FR09-020\n\n**Objective:** Fractional order total above minimum\n\n**Preconditions:** SAVE10 eligible; total_amount is a JSON number with fractional part.\n\n**Expected Result:** Unspecified. FR-09 provides no fractional-amount precision or rounding rule; exploratory observation only.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C3/formula; precision rules Unspecified\n\n**Source Code Reference:** server.js lines 379, 399–401",
+      "item": [
+        {
+          "name": "FR09-020 - Fractional order total above minimum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":300000.5,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-020\n\n**Objective:** Fractional order total above minimum\n\n**Preconditions:** SAVE10 eligible; total_amount is a JSON number with fractional part.\n\n**Expected Result:** Unspecified. FR-09 provides no fractional-amount precision or rounding rule; exploratory observation only.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C3/formula; precision rules Unspecified\n\n**Source Code Reference:** server.js lines 379, 399–401"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-021",
+      "description": "**Test Case ID:** FR09-021\n\n**Objective:** Large finite order amount where no maximum is documented\n\n**Preconditions:** SAVE10 eligible; amount 9000000000000000 is a finite JSON number within JavaScript safe-integer range; usage below limit.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=900000000000000 and final_amount=8100000000000000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3 and percent/final amount formulas; no maximum is specified\n\n**Source Code Reference:** README.md lines 118, 124, 126; server.js lines 379, 398–406",
+      "item": [
+        {
+          "name": "FR09-021 - Large finite order amount where no maximum is documented",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":9000000000000000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-021\n\n**Objective:** Large finite order amount where no maximum is documented\n\n**Preconditions:** SAVE10 eligible; amount 9000000000000000 is a finite JSON number within JavaScript safe-integer range; usage below limit.\n\n**Expected Result:** Requirement outcome: apply coupon. JSON response must contain discount_amount=900000000000000 and final_amount=8100000000000000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3 and percent/final amount formulas; no maximum is specified\n\n**Source Code Reference:** README.md lines 118, 124, 126; server.js lines 379, 398–406"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-021: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(900000000000000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(8100000000000000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-022",
+      "description": "**Test Case ID:** FR09-022\n\n**Objective:** No Authorization header\n\n**Preconditions:** Coupon/amount valid; body user_id=901 and usage below limit; no token is sent.\n\n**Expected Result:** Coupon must not be applied because no valid JWT is supplied (C4). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C4 (README.md line 119)\n\n**Source Code Reference:** server.js line 363 (route has no authenticateToken middleware)",
+      "item": [
+        {
+          "name": "FR09-022 - No Authorization header",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-022\n\n**Objective:** No Authorization header\n\n**Preconditions:** Coupon/amount valid; body user_id=901 and usage below limit; no token is sent.\n\n**Expected Result:** Coupon must not be applied because no valid JWT is supplied (C4). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C4 (README.md line 119)\n\n**Source Code Reference:** server.js line 363 (route has no authenticateToken middleware)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-022: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-023",
+      "description": "**Test Case ID:** FR09-023\n\n**Objective:** Invalid JWT\n\n**Preconditions:** Coupon/amount valid; usage below limit; Authorization contains an invalid token.\n\n**Expected Result:** Coupon must not be applied because the JWT is invalid (C4). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C4 (README.md line 119)\n\n**Source Code Reference:** server.js line 363; authenticateToken implementation at lines 100–110",
+      "item": [
+        {
+          "name": "FR09-023 - Invalid JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{invalid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-023\n\n**Objective:** Invalid JWT\n\n**Preconditions:** Coupon/amount valid; usage below limit; Authorization contains an invalid token.\n\n**Expected Result:** Coupon must not be applied because the JWT is invalid (C4). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C4 (README.md line 119)\n\n**Source Code Reference:** server.js line 363; authenticateToken implementation at lines 100–110"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-023: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-024",
+      "description": "**Test Case ID:** FR09-024\n\n**Objective:** Authenticated user has reached SAVE10 usage limit\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 1 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Coupon must not be applied because authenticated user usage 1 is not less than max 1 (C5). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C5: usage_count must be < max_uses_per_user\n\n**Source Code Reference:** README.md line 120; server.js lines 386–395; database.js line 107",
+      "item": [
+        {
+          "name": "FR09-024 - Authenticated user has reached SAVE10 usage limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-024\n\n**Objective:** Authenticated user has reached SAVE10 usage limit\n\n**Preconditions:** Isolated test fixture: coupon SAVE10 exists and is active/unexpired; coupon_usage contains 1 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Coupon must not be applied because authenticated user usage 1 is not less than max 1 (C5). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C5: usage_count must be < max_uses_per_user\n\n**Source Code Reference:** README.md line 120; server.js lines 386–395; database.js line 107"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-024: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-025",
+      "description": "**Test Case ID:** FR09-025\n\n**Objective:** Omit user_id while authenticated user is at limit\n\n**Preconditions:** Valid JWT identifies user 901; coupon_usage has one SAVE10 row for user 901; SAVE10 max uses=1. Body omits user_id.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1), so C5 fails. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; user_id/JWT mapping Unspecified\n\n**Source Code Reference:** server.js lines 363, 386, 416–433",
+      "item": [
+        {
+          "name": "FR09-025 - Omit user_id while authenticated user is at limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-025\n\n**Objective:** Omit user_id while authenticated user is at limit\n\n**Preconditions:** Valid JWT identifies user 901; coupon_usage has one SAVE10 row for user 901; SAVE10 max uses=1. Body omits user_id.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1), so C5 fails. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; user_id/JWT mapping Unspecified\n\n**Source Code Reference:** server.js lines 363, 386, 416–433"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-025: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-026",
+      "description": "**Test Case ID:** FR09-026\n\n**Objective:** Send falsy user_id=0 while authenticated user is at limit\n\n**Preconditions:** Valid JWT identifies user 901; usage count for that user is 1 and SAVE10 max uses=1.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1); body user_id=0 does not override C5. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; body ID mapping Unspecified\n\n**Source Code Reference:** server.js lines 386, 416–433",
+      "item": [
+        {
+          "name": "FR09-026 - Send falsy user_id=0 while authenticated user is at limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-026\n\n**Objective:** Send falsy user_id=0 while authenticated user is at limit\n\n**Preconditions:** Valid JWT identifies user 901; usage count for that user is 1 and SAVE10 max uses=1.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1); body user_id=0 does not override C5. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; body ID mapping Unspecified\n\n**Source Code Reference:** server.js lines 386, 416–433"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-026: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-027",
+      "description": "**Test Case ID:** FR09-027\n\n**Objective:** Tamper user_id to another unused user\n\n**Preconditions:** Valid JWT identifies user 901 whose SAVE10 usage count is 1/max 1; user 902 has 0 uses. Body sends user_id=902.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1); body user_id=902 does not change the C5 principal. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; body user_id/JWT binding Unspecified\n\n**Source Code Reference:** server.js lines 363, 386–395",
+      "item": [
+        {
+          "name": "FR09-027 - Tamper user_id to another unused user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":902}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-027\n\n**Objective:** Tamper user_id to another unused user\n\n**Preconditions:** Valid JWT identifies user 901 whose SAVE10 usage count is 1/max 1; user 902 has 0 uses. Body sends user_id=902.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1); body user_id=902 does not change the C5 principal. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; body user_id/JWT binding Unspecified\n\n**Source Code Reference:** server.js lines 363, 386–395"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-027: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-028",
+      "description": "**Test Case ID:** FR09-028\n\n**Objective:** SQL-like string in user_id is treated as data\n\n**Preconditions:** Valid JWT; SAVE10 exists and usage below limit. Query parameters must not become SQL syntax.\n\n**Expected Result:** Assert SQL-like user_id is bound as a literal and cannot change predicates, broaden usage count, or alter query structure. Response/status and string-ID acceptance remain Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** SEC-05 (README.md lines 417–423); FR-09 C5\n\n**Source Code Reference:** server.js lines 388–389 use placeholders",
+      "item": [
+        {
+          "name": "FR09-028 - SQL-like string in user_id is treated as data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":\"901 OR 1=1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-028\n\n**Objective:** SQL-like string in user_id is treated as data\n\n**Preconditions:** Valid JWT; SAVE10 exists and usage below limit. Query parameters must not become SQL syntax.\n\n**Expected Result:** Assert SQL-like user_id is bound as a literal and cannot change predicates, broaden usage count, or alter query structure. Response/status and string-ID acceptance remain Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** SEC-05 (README.md lines 417–423); FR-09 C5\n\n**Source Code Reference:** server.js lines 388–389 use placeholders"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-029",
+      "description": "**Test Case ID:** FR09-029\n\n**Objective:** VIP100 user is exactly at its two-use limit\n\n**Preconditions:** Isolated test fixture: coupon VIP100 exists and is active/unexpired; coupon_usage contains 2 row(s) for this coupon_id and user_id=901; max_uses_per_user=2. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Coupon must not be applied because usage 2 is not less than VIP100 max 2 (C5). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C5: 2 is not < max_uses_per_user 2\n\n**Source Code Reference:** README.md line 120; server.js lines 391–395; database.js line 109",
+      "item": [
+        {
+          "name": "FR09-029 - VIP100 user is exactly at its two-use limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"VIP100\",\"total_amount\":400000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-029\n\n**Objective:** VIP100 user is exactly at its two-use limit\n\n**Preconditions:** Isolated test fixture: coupon VIP100 exists and is active/unexpired; coupon_usage contains 2 row(s) for this coupon_id and user_id=901; max_uses_per_user=2. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Coupon must not be applied because usage 2 is not less than VIP100 max 2 (C5). Error body and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C5: 2 is not < max_uses_per_user 2\n\n**Source Code Reference:** README.md line 120; server.js lines 391–395; database.js line 109"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-029: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-030",
+      "description": "**Test Case ID:** FR09-030\n\n**Objective:** Expiry date is the current date\n\n**Preconditions:** Fixture coupon TODAY-HW06 is active; expired_at is the current calendar date; order total exceeds its minimum; usage below limit.\n\n**Expected Result:** At date-level equality C2 indicates rejection; exact instant/timezone behavior is Unspecified. Exploratory boundary observation recommended; error status/body Unspecified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C2 (README.md line 117)\n\n**Source Code Reference:** server.js lines 381–384; exact date/time parsing caveat in FR09_API_Analysis.md",
+      "item": [
+        {
+          "name": "FR09-030 - Expiry date is the current date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"TODAY-HW06\",\"total_amount\":400000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-030\n\n**Objective:** Expiry date is the current date\n\n**Preconditions:** Fixture coupon TODAY-HW06 is active; expired_at is the current calendar date; order total exceeds its minimum; usage below limit.\n\n**Expected Result:** At date-level equality C2 indicates rejection; exact instant/timezone behavior is Unspecified. Exploratory boundary observation recommended; error status/body Unspecified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C2 (README.md line 117)\n\n**Source Code Reference:** server.js lines 381–384; exact date/time parsing caveat in FR09_API_Analysis.md"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-031",
+      "description": "**Test Case ID:** FR09-031\n\n**Objective:** Fixed-discount coupon at exact minimum threshold\n\n**Preconditions:** Isolated test fixture: coupon BIGBUY exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon under FR-09 C3. JSON response must contain discount_amount=50000 and final_amount=450000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3 uses >=; fixed discount formula\n\n**Source Code Reference:** README.md lines 118, 125–126; server.js lines 379, 402–406; database.js line 108",
+      "item": [
+        {
+          "name": "FR09-031 - Fixed-discount coupon at exact minimum threshold",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"BIGBUY\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-031\n\n**Objective:** Fixed-discount coupon at exact minimum threshold\n\n**Preconditions:** Isolated test fixture: coupon BIGBUY exists and is active/unexpired; coupon_usage contains 0 row(s) for this coupon_id and user_id=901; max_uses_per_user=1. Valid JWT for user 901, whose identity is the expected authenticated user unless stated otherwise.\n\n**Expected Result:** Requirement outcome: apply coupon under FR-09 C3. JSON response must contain discount_amount=50000 and final_amount=450000; other fields and HTTP status are Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C3 uses >=; fixed discount formula\n\n**Source Code Reference:** README.md lines 118, 125–126; server.js lines 379, 402–406; database.js line 108"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-031: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(50000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(450000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-032",
+      "description": "**Test Case ID:** FR09-032\n\n**Objective:** Coupon code differs only by letter case\n\n**Preconditions:** Only seeded code is SAVE10; other conditions valid.\n\n**Expected Result:** Unspecified. Exploratory: compare lowercase and canonical coupon codes; case-normalization behavior is not defined.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C1; code case behavior Unspecified\n\n**Source Code Reference:** server.js lines 369–371",
+      "item": [
+        {
+          "name": "FR09-032 - Coupon code differs only by letter case",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"save10\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-032\n\n**Objective:** Coupon code differs only by letter case\n\n**Preconditions:** Only seeded code is SAVE10; other conditions valid.\n\n**Expected Result:** Unspecified. Exploratory: compare lowercase and canonical coupon codes; case-normalization behavior is not defined.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C1; code case behavior Unspecified\n\n**Source Code Reference:** server.js lines 369–371"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-033",
+      "description": "**Test Case ID:** FR09-033\n\n**Objective:** Coupon code has surrounding whitespace\n\n**Preconditions:** Only seeded code is SAVE10; other conditions valid.\n\n**Expected Result:** Unspecified. Exploratory: compare padded and canonical coupon codes; trimming behavior is not defined.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C1; whitespace normalization Unspecified\n\n**Source Code Reference:** server.js lines 369–371",
+      "item": [
+        {
+          "name": "FR09-033 - Coupon code has surrounding whitespace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\" SAVE10 \",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-033\n\n**Objective:** Coupon code has surrounding whitespace\n\n**Preconditions:** Only seeded code is SAVE10; other conditions valid.\n\n**Expected Result:** Unspecified. Exploratory: compare padded and canonical coupon codes; trimming behavior is not defined.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C1; whitespace normalization Unspecified\n\n**Source Code Reference:** server.js lines 369–371"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-034",
+      "description": "**Test Case ID:** FR09-034\n\n**Objective:** JWT user has remaining usage but body user_id is omitted\n\n**Preconditions:** Valid JWT identifies user 901; coupon usage count is 0/max 1. API request example includes user_id but does not mark it required.\n\n**Expected Result:** Requirement outcome: apply coupon. Authenticated user 901 is valid and below SAVE10 limit (0/1); FR-09 does not require body user_id. Response must contain discount_amount=50000 and final_amount=450000. HTTP status Unspecified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C4–C5; API example lines 156–162; body-ID mapping Unspecified\n\n**Source Code Reference:** server.js lines 363, 386, 416–433",
+      "item": [
+        {
+          "name": "FR09-034 - JWT user has remaining usage but body user_id is omitted",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-034\n\n**Objective:** JWT user has remaining usage but body user_id is omitted\n\n**Preconditions:** Valid JWT identifies user 901; coupon usage count is 0/max 1. API request example includes user_id but does not mark it required.\n\n**Expected Result:** Requirement outcome: apply coupon. Authenticated user 901 is valid and below SAVE10 limit (0/1); FR-09 does not require body user_id. Response must contain discount_amount=50000 and final_amount=450000. HTTP status Unspecified.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C4–C5; API example lines 156–162; body-ID mapping Unspecified\n\n**Source Code Reference:** server.js lines 363, 386, 416–433"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-034: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(50000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(450000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-035",
+      "description": "**Test Case ID:** FR09-035\n\n**Objective:** user_id has wrong JSON type (string)\n\n**Preconditions:** Valid JWT; body user_id is a string instead of the numeric example.\n\n**Expected Result:** Unspecified. Exploratory: observe string user_id handling; type/coercion behavior is not defined, and it must not bypass authenticated-user C5.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** API request example lines 156–162; explicit type rule Unspecified\n\n**Source Code Reference:** server.js lines 364, 386–389; database.js lines 41–46",
+      "item": [
+        {
+          "name": "FR09-035 - user_id has wrong JSON type (string)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":\"901\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-035\n\n**Objective:** user_id has wrong JSON type (string)\n\n**Preconditions:** Valid JWT; body user_id is a string instead of the numeric example.\n\n**Expected Result:** Unspecified. Exploratory: observe string user_id handling; type/coercion behavior is not defined, and it must not bypass authenticated-user C5.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** API request example lines 156–162; explicit type rule Unspecified\n\n**Source Code Reference:** server.js lines 364, 386–389; database.js lines 41–46"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-036",
+      "description": "**Test Case ID:** FR09-036\n\n**Objective:** user_id is null\n\n**Preconditions:** Valid JWT identifies user 901; its usage count is at limit; body sends null user_id.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1); null body user_id does not override C5. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; null/type and user-ID binding Unspecified\n\n**Source Code Reference:** server.js lines 364, 386, 416–433",
+      "item": [
+        {
+          "name": "FR09-036 - user_id is null",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-036\n\n**Objective:** user_id is null\n\n**Preconditions:** Valid JWT identifies user 901; its usage count is at limit; body sends null user_id.\n\n**Expected Result:** Coupon must not be applied: authenticated JWT user 901 has reached SAVE10 max_uses_per_user (1/1); null body user_id does not override C5. Error body and HTTP status Unspecified.\n\n**Audit Status:** INVALID\n\n**Requirement Reference:** FR-09 C4–C5; null/type and user-ID binding Unspecified\n\n**Source Code Reference:** server.js lines 364, 386, 416–433"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-036: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-037",
+      "description": "**Test Case ID:** FR09-037\n\n**Objective:** Validate required success response fields\n\n**Preconditions:** SAVE10 active/unexpired; total=500000; usage below limit; valid JWT.\n\n**Expected Result:** Response JSON contains discount_amount=50000 and final_amount=450000. Additional keys, field types, exact-only schema, and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** API specification lines 154–155; FR-09 formulas (README.md lines 124–126)\n\n**Source Code Reference:** server.js lines 407–413 or 426–432",
+      "item": [
+        {
+          "name": "FR09-037 - Validate required success response fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-037\n\n**Objective:** Validate required success response fields\n\n**Preconditions:** SAVE10 active/unexpired; total=500000; usage below limit; valid JWT.\n\n**Expected Result:** Response JSON contains discount_amount=50000 and final_amount=450000. Additional keys, field types, exact-only schema, and HTTP status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** API specification lines 154–155; FR-09 formulas (README.md lines 124–126)\n\n**Source Code Reference:** server.js lines 407–413 or 426–432"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"FR09-037: expected discount and final amount\", function () {",
+                  "  pm.expect(responseJson.discount_amount).to.eql(50000);",
+                  "  pm.expect(responseJson.final_amount).to.eql(450000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-038",
+      "description": "**Test Case ID:** FR09-038\n\n**Objective:** Observe whether apply-coupon changes usage state\n\n**Preconditions:** SAVE10 usage count for user 901 is 0/max 1 before request; valid JWT and eligible amount.\n\n**Expected Result:** Unspecified whether this endpoint changes coupon_usage. Exploratory: compare state before/after and report observation; no post-state pass/fail rule is documented.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C5; post-apply state mutation Unspecified\n\n**Source Code Reference:** server.js lines 386–395; separate usage-record route lines 443–453",
+      "item": [
+        {
+          "name": "FR09-038 - Observe whether apply-coupon changes usage state",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-038\n\n**Objective:** Observe whether apply-coupon changes usage state\n\n**Preconditions:** SAVE10 usage count for user 901 is 0/max 1 before request; valid JWT and eligible amount.\n\n**Expected Result:** Unspecified whether this endpoint changes coupon_usage. Exploratory: compare state before/after and report observation; no post-state pass/fail rule is documented.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C5; post-apply state mutation Unspecified\n\n**Source Code Reference:** server.js lines 386–395; separate usage-record route lines 443–453"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "FR09-039",
+      "description": "**Test Case ID:** FR09-039\n\n**Objective:** SQL injection-shaped coupon code cannot bypass code lookup\n\n**Preconditions:** No coupon exists with the exact payload as its code; ordinary coupon conditions otherwise valid.\n\n**Expected Result:** Coupon must not be applied because no matching active coupon code exists. Assert SQL syntax is treated literally and cannot alter lookup predicates/select another coupon. Error body/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1; SEC-05 (README.md lines 417–423)\n\n**Source Code Reference:** server.js lines 369–376 uses a parameterized lookup",
+      "item": [
+        {
+          "name": "FR09-039 - SQL injection-shaped coupon code cannot bypass code lookup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10' OR '1'='1\",\"total_amount\":500000,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-039\n\n**Objective:** SQL injection-shaped coupon code cannot bypass code lookup\n\n**Preconditions:** No coupon exists with the exact payload as its code; ordinary coupon conditions otherwise valid.\n\n**Expected Result:** Coupon must not be applied because no matching active coupon code exists. Assert SQL syntax is treated literally and cannot alter lookup predicates/select another coupon. Error body/status Unspecified.\n\n**Audit Status:** VALID\n\n**Requirement Reference:** FR-09 C1; SEC-05 (README.md lines 417–423)\n\n**Source Code Reference:** server.js lines 369–376 uses a parameterized lookup"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseJson = {}; try { responseJson = pm.response.json(); } catch (e) {}",
+                  "const rejected = pm.response.code >= 400 || Boolean(responseJson.error) || (responseJson.discount_amount === undefined && responseJson.final_amount === undefined);",
+                  "pm.test(\"FR09-039: coupon is rejected\", function () { pm.expect(rejected).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR09-040",
+      "description": "**Test Case ID:** FR09-040\n\n**Objective:** Probe calculation precision above JavaScript safe-integer range\n\n**Preconditions:** SAVE10 active/unexpired; valid JWT; usage below limit; total_amount=9007199254740992, greater than Number.MAX_SAFE_INTEGER.\n\n**Expected Result:** Unspecified. No upper bound or precision/rounding rule for values beyond safe-integer range; exploratory observation only.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C3 and calculation formula; precision/maximum Unspecified\n\n**Source Code Reference:** server.js lines 379, 398–406",
+      "item": [
+        {
+          "name": "FR09-040 - Probe calculation precision above JavaScript safe-integer range",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Student-Id",
+                "value": "23120325",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{valid_jwt}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"SAVE10\",\"total_amount\":9007199254740992,\"user_id\":901}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/apply-coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "apply-coupon"
+              ]
+            },
+            "description": "**Test Case ID:** FR09-040\n\n**Objective:** Probe calculation precision above JavaScript safe-integer range\n\n**Preconditions:** SAVE10 active/unexpired; valid JWT; usage below limit; total_amount=9007199254740992, greater than Number.MAX_SAFE_INTEGER.\n\n**Expected Result:** Unspecified. No upper bound or precision/rounding rule for values beyond safe-integer range; exploratory observation only.\n\n**Audit Status:** INCOMPLETE\n\n**Requirement Reference:** FR-09 C3 and calculation formula; precision/maximum Unspecified\n\n**Source Code Reference:** server.js lines 379, 398–406"
+          },
+          "event": []
+        }
+      ]
+    }
+  ]
+}

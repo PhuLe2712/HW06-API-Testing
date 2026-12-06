@@ -1,0 +1,97 @@
+{
+  "_": {
+    "postman_id": "hw06-fr09-datadriven-23120325"
+  },
+  "item": [
+    {
+      "id": "fb760674-cd35-4fc7-ada0-9c36fdc8ed97",
+      "name": "Apply Coupon (Data-Driven Row)",
+      "request": {
+        "url": {
+          "host": [
+            "{{baseUrl}}{{apiPath}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "{{student_id}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{valid_jwt}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"{{code}}\",\"total_amount\":{{total_amount}},\"user_id\":{{user_id}}}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "e2c87e96-da84-4094-95ce-fddbc1eaf932",
+            "type": "text/javascript",
+            "exec": [
+              "const expectedSuccess = String(pm.iterationData.get(\"expected_success\")) === \"true\";",
+              "const j = pm.response.json();",
+              "if (expectedSuccess) {",
+              "  pm.test(pm.iterationData.get(\"tc_id\") + \" applies coupon with expected amounts\", function () {",
+              "    pm.expect(j.success).to.eql(true);",
+              "    pm.expect(j.discount_amount).to.eql(Number(pm.iterationData.get(\"expected_discount\")));",
+              "    pm.expect(j.final_amount).to.eql(Number(pm.iterationData.get(\"expected_final\")));",
+              "  });",
+              "} else {",
+              "  pm.test(pm.iterationData.get(\"tc_id\") + \" rejects ineligible coupon\", function () {",
+              "    pm.expect(j.success).to.not.eql(true);",
+              "    pm.expect(j.error).to.be.a(\"string\");",
+              "  });",
+              "}"
+            ],
+            "_lastExecutionId": "836009bc-9642-4e89-9002-77529fe94bf2"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "8609efc2-71a8-4ea2-a695-5507cb541974",
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get(\"student_id\") || \"23120325\";",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: sid });",
+          "console.log(\"[Pre-request] X-Student-Id=\" + sid + \" | TC=\" + pm.iterationData.get(\"tc_id\") + \" | code=\" + pm.iterationData.get(\"code\"));"
+        ],
+        "_lastExecutionId": "3166a705-6473-442c-8596-1efc8c792d88"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "type": "string",
+      "value": "/api/apply-coupon",
+      "key": "apiPath"
+    }
+  ],
+  "info": {
+    "_postman_id": "hw06-fr09-datadriven-23120325",
+    "name": "HW06 - FR09 Data-Driven Collection Runner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "Data-driven Newman / Collection Runner demonstration using CSV iterationData, collection/environment variables, pre-request script X-Student-Id injection, and dynamic assertions.",
+      "type": "text/plain"
+    }
+  }
+}
