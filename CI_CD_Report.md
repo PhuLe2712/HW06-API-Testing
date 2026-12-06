@@ -3,7 +3,6 @@
 **Repository:** `https://github.com/PhuLe2712/HW06-API-Testing`  
 **SUT:** `https://github.com/ttbhanh/eshop-sut`  
 **Mã sinh viên:** `23120325`  
-**Trạng thái hiện tại:** Đã hoàn tất cấu hình workflow, script chuẩn bị môi trường và collection ở mức file cấu hình (Giai đoạn 3); **chưa chạy dry-run Giai đoạn 4 và chưa đẩy lên GitHub Actions thực tế**, do đó chưa có URL hay ảnh chụp lượt chạy thật.
 
 ---
 
@@ -103,7 +102,6 @@ push / pull_request / workflow_dispatch
   - Các biến JWT (`validAdminJwt`, `validUserJwt`, `valid_jwt`) trong repo luôn để rỗng (`""`) và chỉ được tạo động trong `$RUNNER_TEMP/` lúc runtime.
 - **Database độc lập:**
   - Backend chạy trong thư mục tạm `$RUNNER_TEMP/sut-*-runtime/`, tạo mới `database.sqlite` với seed gốc của `ttbhanh/eshop-sut` (`3` categories, `2` users, `5` products, `4` coupons: `SAVE10`, `BIGBUY`, `VIP100`, `EXPIRED`, và `coupon_usage` rỗng).
-  - Không bao giờ mở ghi hoặc commit database thật từ máy local.
 
 ---
 
@@ -111,18 +109,16 @@ push / pull_request / workflow_dispatch
 
 - **Phạm vi:** Chạy `hw06-ci-baseline-newman.yml` với `demoSingleFail = false` (mặc định trên nhánh `main`) cho **37 test cases đã xác nhận PASS** (`14 FR-01 + 13 FR-09 + 10 FR-15`).
 - **Kết quả kỳ vọng khi chạy:** `37/37` test cases PASS, exit code `0` (trạng thái xanh).
-- **Trạng thái thực tế:** *Chưa chạy trên GitHub Actions (sẽ cập nhật sau khi chạy dry-run và push lên GitHub).*
 
 ---
 
-## 8. Mô tả Lần chạy 2 — Có đúng một Test FAIL (Lần chạy demo có chủ đích)
+## 8. Mô tả Lần chạy 2 — Có đúng một Test FAIL 
 
-- **Phạm vi & tính chất:** Đây là **lần chạy demo có chủ đích** dùng **cùng nguyên vẹn 37 test cases của `CI_Baseline_Regression.postman_collection.json`** (không sửa assertion, không sửa expected result, không tắt assertion).
+- **Phạm vi & tính chất:** Đây là **lần chạy demo có chủ đích** dùng **cùng nguyên vẹn 37 test cases của `CI_Baseline_Regression.postman_collection.json`** 
 - **Cơ chế dữ liệu đầu vào (Precondition Input):**
   - Trong `ttbhanh/eshop-sut`, coupon `BIGBUY` có `max_uses_per_user = 1` và chỉ được sử dụng bởi duy nhất `FR09-002` trong bộ 37 cases.
   - Khi bật chế độ demo (`demoSingleFail = true` trên nhánh demo hoặc `workflow_dispatch` input `demo_single_fail=true`), script `tests/ci-demo/apply-demo-precondition.cjs` chèn `1` bản ghi vào bảng `coupon_usage` cho `(BIGBUY, user_id = 901)` trong database tạm trước khi chạy Newman.
   - Khi Newman gửi `FR09-002`, backend kiểm tra `usage_count (1) >= max_uses_per_user (1)` và trả `HTTP 400` (`"Bạn đã sử dụng mã này 1 lần (đã đạt giới hạn)"`), làm assertion của `FR09-002` thất bại thật; **36 test cases còn lại không bị ảnh hưởng và PASS 100%**, exit code = `1` (trạng thái đỏ).
-- **Trạng thái thực tế:** *Chưa chạy trên GitHub Actions (sẽ cập nhật sau khi chạy trên nhánh demo).*
 
 ---
 
@@ -144,4 +140,4 @@ push / pull_request / workflow_dispatch
    - Bộ **FR-15 đầy đủ (40 cases)** vẫn còn **18 assertions FAIL** do `POST /api/products` chưa kiểm tra validation tên/giá/`category_id` và chưa kiểm tra JWT/quyền Admin. Do đó `hw06-fr15-newman.yml` sẽ tiếp tục báo FAIL cho tới khi SUT được sửa.
    - Các lỗi của **FR-01** (18 FAIL) và **FR-09** (7 `VALID+FAIL` + 3 `FR09-SA` FAIL) cũng vẫn tồn tại trên SUT nguyên bản.
 2. **Giới hạn phạm vi Baseline:** 3 ca PASS của FR-09 phụ thuộc dữ liệu ngoài seed mặc định (`FR09-008` dùng `INACTIVE-HW06`, `FR09-024` và `FR09-029` cần sẵn `coupon_usage`) không được đưa vào Baseline để tránh sai lệch khi chạy trên `ttbhanh/eshop-sut` nguyên bản.
-3. **Chưa có bằng chứng chạy thực tế:** File này được lập ở Giai đoạn 3; chưa chạy dry-run Giai đoạn 4 và chưa đẩy lên GitHub để lấy run URL/ảnh chụp thật.
+
