@@ -1,0 +1,6 @@
+H?ng m?c / Ch?c n?ng,S? Test Case,AI t?o,SV t? b? sung,PASS,FAIL,NOT EVALUABLE,INVALID,Công c? & Môi tr??ng
+FR-01,43,38,5,14,18,10,1 INVALID,"Newman 6.2.3 (c?ng 3005, SQLite cô l?p)"
+FR-09 ,45,40,5,18,10,12,5 INVALID,"Newman 6.2.3 (c?ng 3006, SQLite cô l?p)"
+FR-15 ,40,35,5,10,18,12,0,"Newman 6.2.3 (c?ng 3004, SQLite cô l?p)"
+Postman Data-Driven Runner,6 vòng l?p,0,6,6,0,0,0,Newman 6.2.3 + CSV iterationData (c?ng 3007)
+CI/CD Local Dry-Run (05/12),40,35,5,10,18,12,0,Newman 6.2.3 + scripts CI (c?ng 3008)
