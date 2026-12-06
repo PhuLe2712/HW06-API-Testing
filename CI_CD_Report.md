@@ -128,26 +128,17 @@ push / pull_request / workflow_dispatch
 
 ## 9. Vị trí chèn ảnh minh chứng
 
-> *(Chưa chèn ảnh vì chưa thực hiện chạy thật trên GitHub Actions.)*
-
 - **Ảnh minh chứng Lần chạy 1 (All-PASS – Baseline 37/37 PASS):**
-  - `[CHỜ BỔ SUNG SAU KHI CHẠY THẬT: screenshots/ci_run_01_all_pass.png]`
+  -  ![CI Run 01 - All PASS](screenshots/ci_run_01_all_pass_1.png)
+  -  ![CI Run 01 - All PASS](screenshots/ci_run_01_all_pass_2.png)
 - **Ảnh minh chứng Lần chạy 2 (1 FAIL có chủ đích – `FR09-002` FAIL / 36 PASS):**
-  - `[CHỜ BỔ SUNG SAU KHI CHẠY THẬT: screenshots/ci_run_02_one_fail.png]`
-- **Ảnh minh chứng FR-15 Full Suite (40 cases, 18 failures – tùy chọn bổ sung):**
-  - `[CHỜ BỔ SUNG SAU KHI CHẠY THẬT: screenshots/ci_run_fr15_full.png]`
+  -   ![CI Run 02 - One FAIL](screenshots/ci_run_02_one_fail_1.png)
+  -   ![CI Run 02 - One FAIL](screenshots/ci_run_02_one_fail_2.png)
 
 ---
 
-## 10. Đường dẫn GitHub Actions của hai lần chạy
 
-- **Lần chạy 1 (All-PASS):** `[CHỜ BỔ SUNG URL THẬT SAU KHI CHẠY TRÊN GITHUB ACTIONS]`
-- **Lần chạy 2 (Demo 1 FAIL có chủ đích):** `[CHỜ BỔ SUNG URL THẬT SAU KHI CHẠY TRÊN GITHUB ACTIONS]`
-- **Lượt chạy FR-15 Full Suite (40 cases, tham chiếu):** `[CHỜ BỔ SUNG URL THẬT SAU KHI CHẠY TRÊN GITHUB ACTIONS]`
-
----
-
-## 11. Các hạn chế và lỗi còn tồn tại
+## 10. Các hạn chế và lỗi còn tồn tại
 
 1. **Lỗi thực tế của backend EShop (`ttbhanh/eshop-sut`):**
    - Bộ **FR-15 đầy đủ (40 cases)** vẫn còn **18 assertions FAIL** do `POST /api/products` chưa kiểm tra validation tên/giá/`category_id` và chưa kiểm tra JWT/quyền Admin. Do đó `hw06-fr15-newman.yml` sẽ tiếp tục báo FAIL cho tới khi SUT được sửa.
