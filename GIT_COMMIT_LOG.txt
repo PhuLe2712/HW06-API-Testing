@@ -1,0 +1,19 @@
+﻿Git commit log - HW06-API-Testing
+Repository: PhuLe2712/HW06-API-Testing
+
+f7420c9 | 2026-12-07T04:52:13+07:00 | PhuLe2712 | AI Audit
+917df4a | 2026-12-07T04:05:12+07:00 | PhuLe2712 | Fix AI test Generation
+1d48803 | 2026-12-07T03:46:11+07:00 | PhuLe2712 | AI_Test_Generator_Pseudocode
+68ce451 | 2026-12-07T03:43:37+07:00 | PhuLe2712 | AI test-generator diagram
+258564f | 2026-12-07T03:18:13+07:00 | PhuLe2712 | Merge branch 'main' of https://github.com/PhuLe2712/HW06-API-Testing
+a021dd7 | 2026-12-07T03:18:10+07:00 | PhuLe2712 | Update MainReport and AI Critique
+8d5a104 | 2026-12-07T02:14:30+07:00 | PhuLe2712 | Update README.md
+f645d30 | 2026-12-07T02:13:16+07:00 | PhuLe2712 | Sửa README
+36a5196 | 2026-12-07T01:44:38+07:00 | PhuLe2712 | Fix file excel
+5880b77 | 2026-12-07T00:11:29+07:00 | PhuLe2712 | Update HTML Report and Postman collection
+f572ad4 | 2026-12-06T23:28:40+07:00 | PhuLe2712 | Update file excel
+069d74e | 2026-12-06T22:53:55+07:00 | PhuLe2712 | Update file CI_CD_Report.md
+4ae79ad | 2026-12-06T22:50:50+07:00 | PhuLe2712 | Screenshorts CI RUN
+3ef2276 | 2026-12-06T22:21:05+07:00 | PhuLe2712 | Update workflow
+066c184 | 2026-12-06T22:02:14+07:00 | PhuLe2712 | Update Csv and README
+9c8e9c9 | 2026-12-02T23:11:42+07:00 | PhuLe2712 | Initial commit
