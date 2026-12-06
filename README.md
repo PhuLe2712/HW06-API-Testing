@@ -14,7 +14,7 @@
 | **FR-09 – Coupon** (`POST /api/apply-coupon`) | 40 | 40 | 0 | **16 PASS, 7 VALID+FAIL (13 FAIL raw), 12 NOT EVALUABLE sau audit, 5 INVALID** (cổng 3006) | **4** |
 | **FR-09 – Tự thêm** (`FR09-SA-001..005`) | 5 (6 requests) | 0 | 5 | **3 PASS (`SA-003`, `SA-004A/B`), 3 FAIL (`SA-001`, `SA-002` – IDOR mới, `SA-005`)** (cổng 3006) | Đã tính trong FR-09 |
 | **FR-15 – Tạo sản phẩm** (`POST /api/products`) | 40 | 35 | 5 | **10 PASS, 18 FAIL, 12 NOT EVALUABLE** (cổng 3004, 40 POST + 50 GET đọc lại) | **2** |
-| **Tổng cộng 3 API** | **128** | **113** | **15** | Không cộng gộp thô giữa các FR do khác cơ sở audit; xem chi tiết từng bộ | **9** |
+| **Tổng cộng 3 API** | **128** | **113** | **15** | | **9** |
 
 
 ## Bảng tự đánh giá đề xuất
